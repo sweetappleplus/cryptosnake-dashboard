@@ -1,0 +1,46 @@
+import { FC } from 'react'
+import { Box, Grid, makeStyles } from '@material-ui/core'
+import MetaMaskButton from 'components/Buttons/MetaMaskButton'
+
+const useStyles = makeStyles((theme) => ({
+    root: {
+        backgroundColor: theme.palette.background.default,
+        minHeight: '100vh',
+    },
+    title: {
+        color: '#7fff00',
+        fontFamily: 'PressStart',
+        fontSize: 70,
+    },
+    text: {
+        margin: '50px 0px',
+        color: '#007000',
+        fontFamily: 'PressStart',
+        fontSize: 15,
+    },
+}))
+
+const ConnectPage: FC = () => {
+    const styles = useStyles()
+
+    return (
+        <Grid
+            container
+            direction="column"
+            alignItems="center"
+            justifyContent="center"
+            className={styles.root}
+        >
+            <Grid item className={styles.title}>
+                CRYPTO
+            </Grid>
+            <Grid item className={styles.title}>
+                SNAKE
+            </Grid>
+            <Box className={styles.text}>INSERT DAO NFT.</Box>
+            <MetaMaskButton />
+        </Grid>
+    )
+}
+
+export default ConnectPage

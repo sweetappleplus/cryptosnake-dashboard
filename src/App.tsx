@@ -1,25 +1,26 @@
+import ConnectPage from 'pages/ConnectPage'
+import LoginPage from 'pages/LoginPage'
+import RegistrationPage from 'pages/RegistrationPage'
 import React from 'react'
-import logo from './logo.svg'
-import './App.css'
+import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { ThemeProvider } from '@material-ui/styles'
+import { theme } from 'lib/theme'
 
-function App() {
+const App = () => {
     return (
-        <div className="App">
-            <header className="App-header">
-                <img src={logo} className="App-logo" alt="logo" />
-                <p>
-                    Edit <code>src/App.tsx</code> and save to reload.
-                </p>
-                <a
-                    className="App-link"
-                    href="https://reactjs.org"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    Learn React
-                </a>
-            </header>
-        </div>
+        <BrowserRouter>
+            <ThemeProvider theme={theme}>
+                <Routes>
+                    <Route path="/" element={<ConnectPage />} />
+                    <Route path="/connect" element={<ConnectPage />} />
+                    <Route
+                        path="/registration"
+                        element={<RegistrationPage />}
+                    />
+                    <Route path="/login" element={<LoginPage />} />
+                </Routes>
+            </ThemeProvider>
+        </BrowserRouter>
     )
 }
 
