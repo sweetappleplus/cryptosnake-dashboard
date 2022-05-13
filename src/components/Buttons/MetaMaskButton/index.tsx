@@ -1,6 +1,7 @@
 import { Button, makeStyles } from '@material-ui/core'
 import React from 'react'
 import { ReactComponent as MetamaskSVG } from 'assets/icons/metamask.svg'
+import { useNavigate } from 'react-router-dom'
 
 const useStyles = makeStyles((theme) => ({
     button: {
@@ -14,9 +15,24 @@ const useStyles = makeStyles((theme) => ({
 
 const MetaMaskButton = () => {
     const styles = useStyles()
+    const navigate = useNavigate()
+
+    const handleClick = async () => {
+        const accounts = await window.ethereum.request<string[]>({
+            method: 'eth_requestAccounts',
+        })
+
+        if (accounts && accounts.length) {
+            navigate('/login')
+        }
+    }
 
     return (
-        <Button className={styles.button} endIcon={<MetamaskSVG />}>
+        <Button
+            onClick={handleClick}
+            className={styles.button}
+            endIcon={<MetamaskSVG />}
+        >
             Connect with
         </Button>
     )
