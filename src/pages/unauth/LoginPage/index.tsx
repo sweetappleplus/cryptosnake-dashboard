@@ -1,5 +1,5 @@
 import { FC } from 'react'
-import Header from 'components/Header'
+import Header from 'components/Auth/Header'
 import CenterLayout from 'components/Layouts/CenterLayout'
 import LoginForm from 'components/Login/LoginForm'
 import { Box, makeStyles } from '@material-ui/core'

@@ -1,6 +1,6 @@
 import { Box, Grid, makeStyles } from '@material-ui/core'
 import { FC } from 'react'
-import Header from 'components/Header'
+import Header from 'components/Auth/Header'
 import CenterLayout from 'components/Layouts/CenterLayout'
 import RegistrationForm from 'components/Registration/RegistrationForm'
 import RegistrationSidebar from 'components/Registration/RegistrationSidebar'
