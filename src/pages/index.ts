@@ -31,7 +31,7 @@ export const unauthorizedRoutes: RoutesType[] = [
 
 export const authorizedRoutes: RoutesType[] = [
     {
-        path: '/',
+        path: '/home',
         Component: HomePage,
         name: 'HomePage',
     },

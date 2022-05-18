@@ -8,15 +8,27 @@ const useStyles = makeStyles((theme) => ({
         minHeight: '100vh',
     },
     title: {
-        color: '#7fff00',
+        color: theme.palette.primary.main,
         fontFamily: 'PressStart',
-        fontSize: 70,
+        fontSize: 40,
+        [theme.breakpoints.up('sm')]: {
+            fontSize: 55,
+        },
+        [theme.breakpoints.up('lg')]: {
+            fontSize: 70,
+        },
     },
     text: {
         margin: '50px 0px',
-        color: '#007000',
+        color: theme.palette.primary.light,
         fontFamily: 'PressStart',
-        fontSize: 15,
+        fontSize: 10,
+        [theme.breakpoints.up('sm')]: {
+            fontSize: 15,
+        },
+        [theme.breakpoints.up('lg')]: {
+            fontSize: 18,
+        },
     },
 }))
 

@@ -1,6 +1,15 @@
 import { createTheme } from '@material-ui/core'
 
 export const theme = createTheme({
+    breakpoints: {
+        values: {
+            xs: 320,
+            sm: 480,
+            md: 768,
+            lg: 992,
+            xl: 1200,
+        },
+    },
     palette: {
         common: {
             white: '#ffffff',
@@ -14,8 +23,13 @@ export const theme = createTheme({
             secondary: '#808080',
         },
         background: {
-            default: '#161515',
+            default: '#080D12',
             paper: '#000000',
+        },
+        primary: {
+            light: '#36D96F',
+            main: '#7fff00',
+            dark: '#08A848',
         },
     },
 })

@@ -11,7 +11,13 @@ const useStyles = makeStyles((theme) => ({
     },
     title: {
         color: theme.palette.text.primary,
-        fontSize: 70,
+        fontSize: 40,
+        [theme.breakpoints.up('sm')]: {
+            fontSize: 50,
+        },
+        [theme.breakpoints.up('lg')]: {
+            fontSize: 70,
+        },
     },
     divider: {
         margin: '30px 0px',

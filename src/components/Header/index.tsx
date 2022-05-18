@@ -1,29 +1,40 @@
 import { FC } from 'react'
-import { ReactComponent as TokenSVG } from 'assets/icons/SNK.svg'
-import { ReactComponent as LanguageSVG } from 'assets/icons/language.svg'
-import { makeStyles } from '@material-ui/core'
+import { Grid, makeStyles } from '@material-ui/core'
+import Survey from 'components/Survey'
+import Menu from 'components/Menu'
 
-const useStyles = makeStyles({
-    token: {
-        position: 'absolute',
-        top: 15,
-        left: 30,
+const useStyles = makeStyles((theme) => ({
+    root: {
+        borderColor: theme.palette.background.paper,
+        borderLeft: '1px solid',
+        background: theme.palette.background.default,
+        width: '100%',
     },
-    language: {
-        position: 'absolute',
-        top: 15,
-        right: 30,
+    menu: {
+        padding: '20px 22px 20px 0px',
     },
-})
+    survey: {
+        padding: '20px 0px 20px 30px',
+    },
+}))
 
 const Header: FC = () => {
     const styles = useStyles()
 
     return (
-        <>
-            <TokenSVG className={styles.token} />
-            <LanguageSVG className={styles.language} />
-        </>
+        <Grid
+            direction="row"
+            justifyContent="space-between"
+            container
+            className={styles.root}
+        >
+            <Grid item className={styles.survey}>
+                <Survey />
+            </Grid>
+            <Grid item className={styles.menu}>
+                <Menu />
+            </Grid>
+        </Grid>
     )
 }
 

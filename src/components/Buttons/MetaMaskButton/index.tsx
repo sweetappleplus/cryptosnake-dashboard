@@ -18,12 +18,14 @@ const MetaMaskButton = () => {
     const navigate = useNavigate()
 
     const handleClick = async () => {
-        const accounts = await window.ethereum.request<string[]>({
-            method: 'eth_requestAccounts',
-        })
+        if (window.ethereum) {
+            const accounts = await window.ethereum.request<string[]>({
+                method: 'eth_requestAccounts',
+            })
 
-        if (accounts && accounts.length) {
-            navigate('/login')
+            if (accounts && accounts.length) {
+                navigate('/login')
+            }
         }
     }
 

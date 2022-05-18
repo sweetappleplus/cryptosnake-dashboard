@@ -2,7 +2,7 @@ import { Grid } from '@material-ui/core'
 import { FC, ReactElement } from 'react'
 
 type PropsType = {
-    children: ReactElement | ReactElement[]
+    children: ReactElement | (ReactElement | boolean)[]
 }
 
 const CenterLayout: FC<PropsType> = ({ children }) => {

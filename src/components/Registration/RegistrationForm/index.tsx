@@ -8,11 +8,18 @@ import { ReactComponent as PhoneSVG } from 'assets/icons/phone.svg'
 
 const useStyles = makeStyles((theme) => ({
     form: {
-        width: '40%',
+        width: '50%',
     },
     title: {
         color: theme.palette.text.primary,
-        fontSize: 70,
+        fontSize: 40,
+        [theme.breakpoints.up('sm')]: {
+            fontSize: 50,
+        },
+        [theme.breakpoints.up('lg')]: {
+            fontSize: 70,
+        },
+        marginBottom: 30,
     },
     divider: {
         margin: '20px 0px',

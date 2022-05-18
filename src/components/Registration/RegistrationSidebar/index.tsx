@@ -2,8 +2,8 @@ import { Grid, makeStyles } from '@material-ui/core'
 import { FC } from 'react'
 
 const useStyles = makeStyles((theme) => ({
-    form: {
-        width: '80%',
+    root: {
+        padding: '0px 20px',
     },
     text: {
         color: theme.palette.text.primary,
@@ -14,7 +14,7 @@ const useStyles = makeStyles((theme) => ({
         color: theme.palette.text.secondary,
     },
     link: {
-        color: '#159b15',
+        color: theme.palette.primary.light,
     },
     number: {
         color: theme.palette.text.primary,
@@ -31,7 +31,7 @@ const RegistrationSidebar: FC = () => {
     const styles = useStyles()
 
     return (
-        <Grid container className={styles.form}>
+        <Grid container className={styles.root}>
             <Grid item className={styles.text}>
                 An average player earns
             </Grid>

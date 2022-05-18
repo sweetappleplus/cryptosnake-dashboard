@@ -5,17 +5,17 @@ type PropsType = {
     text: string
 }
 
-const useStyles = makeStyles({
+const useStyles = makeStyles((theme) => ({
     button: {
         color: 'white',
-        background: 'green',
+        background: theme.palette.primary.dark,
         width: '100%',
 
         '&:hover': {
             background: '#159b15',
         },
     },
-})
+}))
 
 const Button: FC<PropsType> = ({ text }) => {
     const styles = useStyles()
