@@ -1,38 +1,56 @@
-import HomePage from 'pages/auth/HomePage'
-import ConnectPage from 'pages/unauth/ConnectPage'
-import LoginPage from 'pages/unauth/LoginPage'
-import RegistrationPage from 'pages/unauth/RegistrationPage'
-import { FC } from 'react'
+import HomePage from 'pages/main/HomePage'
+import ConnectPage from 'pages/auth/ConnectPage'
+import LoginPage from 'pages/auth/LoginPage'
+import RegistrationPage from 'pages/auth/RegistrationPage'
+import { FC, ReactElement } from 'react'
+import NotFoundPage from 'pages/main/NotFoundPage'
+import MainLayout from 'layouts/Main'
+import AuthLayout from 'layouts/Auth'
 
 type RoutesType = {
     path: string
-    Component: FC
+    Page: FC
     name: string
     caseSensitive?: boolean
+    Layout: FC<{ children: ReactElement }>
 }
 
-export const unauthorizedRoutes: RoutesType[] = [
+const authRoutes: RoutesType[] = [
     {
-        path: '/',
-        Component: ConnectPage,
-        name: 'Connectpage',
+        path: '/connect',
+        Page: ConnectPage,
+        name: 'Connect',
+        Layout: AuthLayout,
     },
     {
         path: '/registration',
-        Component: RegistrationPage,
-        name: 'RegistrationPage',
+        Page: RegistrationPage,
+        name: 'Registration',
+        Layout: AuthLayout,
     },
     {
         path: '/login',
-        Component: LoginPage,
-        name: 'LoginPage',
+        Page: LoginPage,
+        name: 'Login',
+        Layout: AuthLayout,
     },
 ]
 
-export const authorizedRoutes: RoutesType[] = [
+const routes: RoutesType[] = [
     {
         path: '/home',
-        Component: HomePage,
-        name: 'HomePage',
+        Page: HomePage,
+        name: 'Home',
+        Layout: MainLayout,
+    },
+    {
+        path: '*',
+        Page: NotFoundPage,
+        name: 'NotFound',
+        Layout: MainLayout,
     },
 ]
+
+const fullRoutes = [...authRoutes, ...routes]
+
+export default fullRoutes

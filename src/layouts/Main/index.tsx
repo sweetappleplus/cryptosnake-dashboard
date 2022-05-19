@@ -1,8 +1,8 @@
 import { Grid } from '@material-ui/core'
 import { makeStyles } from '@material-ui/core'
-import Header from 'components/Header'
-import Main from 'components/Main'
-import Sidebar from 'components/Sidebar'
+import Header from 'components/common/Header'
+import Main from 'components/common/Main'
+import Sidebar from 'components/common/Sidebar'
 import { FC, ReactElement } from 'react'
 
 type PropsType = {
@@ -16,7 +16,7 @@ const useStyles = makeStyles((theme) => ({
     },
 }))
 
-const Layout: FC<PropsType> = ({ children }) => {
+const MainLayout: FC<PropsType> = ({ children }) => {
     const styles = useStyles()
 
     return (
@@ -36,4 +36,4 @@ const Layout: FC<PropsType> = ({ children }) => {
     )
 }
 
-export default Layout
+export default MainLayout

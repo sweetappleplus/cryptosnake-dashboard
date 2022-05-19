@@ -4,16 +4,15 @@ import ListItem from '@material-ui/core/ListItem'
 import ListItemText from '@material-ui/core/ListItemText'
 import {
     Box,
-    Grid,
     ListItemIcon,
     makeStyles,
     useMediaQuery,
     useTheme,
 } from '@material-ui/core'
-import { DataType } from 'data'
+import { SidebarMenuType } from 'constants/sidebar'
 
 type PropsType = {
-    data: DataType[]
+    data: SidebarMenuType[]
 }
 
 const useStyles = makeStyles((theme) => ({

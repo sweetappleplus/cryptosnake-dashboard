@@ -1,6 +1,6 @@
 import { FC } from 'react'
 import { Box, Grid, makeStyles } from '@material-ui/core'
-import MetaMaskButton from 'components/Buttons/MetaMaskButton'
+import MetaMaskButton from 'components/common/Buttons/MetaMaskButton'
 
 const useStyles = makeStyles((theme) => ({
     root: {

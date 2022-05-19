@@ -4,16 +4,14 @@ import { FC } from 'react'
 const useStyles = makeStyles((theme) => ({
     root: {
         background: theme.palette.background.paper,
-    },
-    sidebar: {
-        background: theme.palette.background.default,
+        color: theme.palette.text.primary,
     },
 }))
 
-const HomePage: FC = () => {
+const NotFoundPage: FC = () => {
     const styles = useStyles()
 
-    return <Box className={styles.root}>Home</Box>
+    return <Box className={styles.root}>Not found</Box>
 }
 
-export default HomePage
+export default NotFoundPage

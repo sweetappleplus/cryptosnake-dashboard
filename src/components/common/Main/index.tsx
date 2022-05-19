@@ -1,6 +1,6 @@
 import { Grid, makeStyles } from '@material-ui/core'
 import { FC, ReactElement } from 'react'
-import Breadcrumb from 'components/Breadcrumb'
+import Breadcrumb from 'components/common/Main/Breadcrumb'
 
 type PropsType = {
     children: ReactElement

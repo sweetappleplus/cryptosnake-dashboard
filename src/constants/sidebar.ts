@@ -5,12 +5,12 @@ import { ReactComponent as TasksSVG } from 'assets/icons/tasks.svg'
 import { ReactComponent as DaoSVG } from 'assets/icons/DAO.svg'
 import { FC } from 'react'
 
-export type DataType = {
+export type SidebarMenuType = {
     text: string
     Icon: FC
 }
 
-export const data: DataType[] = [
+export const sidebarMenu: SidebarMenuType[] = [
     { text: 'Home', Icon: HomeSVG },
     { text: 'Referral statistics', Icon: StatisticsSVG },
     { text: 'Wallet', Icon: WalletSVG },
