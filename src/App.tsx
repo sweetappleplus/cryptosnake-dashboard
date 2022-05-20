@@ -1,7 +1,7 @@
 import React from 'react'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { ThemeProvider } from '@material-ui/styles'
-import { theme } from 'lib/theme'
+import { theme } from 'lib'
 import routes from 'pages'
 
 const App = () => {

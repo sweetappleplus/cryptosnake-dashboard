@@ -9,7 +9,7 @@ import {
     useMediaQuery,
     useTheme,
 } from '@material-ui/core'
-import { SidebarMenuType } from 'constants/sidebar'
+import { SidebarMenuType } from '@constants/sidebar'
 
 type PropsType = {
     data: SidebarMenuType[]

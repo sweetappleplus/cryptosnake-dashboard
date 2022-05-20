@@ -1,7 +1,7 @@
 import { FC } from 'react'
 import { Grid, makeStyles } from '@material-ui/core'
-import Survey from 'components/common/Header/Survey'
-import Menu from 'components/common/Header/Menu'
+import Survey from 'components/common/header/Survey'
+import Menu from 'components/common/header/Menu'
 
 const useStyles = makeStyles((theme) => ({
     root: {

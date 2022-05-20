@@ -7,9 +7,9 @@ import {
 } from '@material-ui/core'
 import { FC } from 'react'
 import Header from 'components/auth/Header'
-import CenterLayout from 'components/common/Layouts/CenterLayout'
-import RegistrationForm from 'components/auth/Registration/RegistrationForm'
-import RegistrationSidebar from 'components/auth/Registration/RegistrationSidebar'
+import CenterLayout from 'components/common/layouts/CenterLayout'
+import RegistrationForm from 'components/auth/registration/RegistrationForm'
+import RegistrationSidebar from 'components/auth/registration/RegistrationSidebar'
 
 const useStyles = makeStyles((theme) => ({
     root: {

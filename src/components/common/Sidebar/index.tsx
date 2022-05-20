@@ -1,9 +1,9 @@
 import { FC } from 'react'
 import { Box, makeStyles } from '@material-ui/core'
 import List from 'components/common/List'
-import Title from 'components/common/Sidebar/Title'
-import Footer from 'components/common/Sidebar/Footer'
-import { sidebarMenu } from 'constants/sidebar'
+import Title from 'components/common/sidebar/Title'
+import Footer from 'components/common/sidebar/Footer'
+import { sidebarMenu } from '@constants'
 
 const useStyles = makeStyles((theme) => ({
     root: {

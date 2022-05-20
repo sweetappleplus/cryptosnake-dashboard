@@ -3,9 +3,8 @@ import ConnectPage from 'pages/auth/ConnectPage'
 import LoginPage from 'pages/auth/LoginPage'
 import RegistrationPage from 'pages/auth/RegistrationPage'
 import { FC, ReactElement } from 'react'
-import NotFoundPage from 'pages/main/NotFoundPage'
-import MainLayout from 'layouts/Main'
-import AuthLayout from 'layouts/Auth'
+import NotFoundPage from 'pages/NotFoundPage'
+import { MainLayout, AuthLayout } from 'layouts'
 
 type RoutesType = {
     path: string
