@@ -14,5 +14,5 @@ code {
 
 @font-face {
     font-family: 'PressStart';
-    src: url(fonts/PressStart2P-Regular.ttf) format('truetype');
+    src: url(assets/fonts/PressStart2P-Regular.ttf) format('truetype');
 }

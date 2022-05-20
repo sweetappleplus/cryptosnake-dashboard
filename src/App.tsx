@@ -1,23 +1,27 @@
-import ConnectPage from 'pages/ConnectPage'
-import LoginPage from 'pages/LoginPage'
-import RegistrationPage from 'pages/RegistrationPage'
 import React from 'react'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { ThemeProvider } from '@material-ui/styles'
-import { theme } from 'lib/theme'
+import { theme } from 'lib'
+import routes from 'pages'
 
 const App = () => {
     return (
         <BrowserRouter>
             <ThemeProvider theme={theme}>
                 <Routes>
-                    <Route path="/" element={<ConnectPage />} />
-                    <Route path="/connect" element={<ConnectPage />} />
-                    <Route
-                        path="/registration"
-                        element={<RegistrationPage />}
-                    />
-                    <Route path="/login" element={<LoginPage />} />
+                    {routes.map(({ path, Page, name, Layout }) => {
+                        return (
+                            <Route
+                                path={path}
+                                element={
+                                    <Layout>
+                                        <Page />
+                                    </Layout>
+                                }
+                                key={name}
+                            />
+                        )
+                    })}
                 </Routes>
             </ThemeProvider>
         </BrowserRouter>
