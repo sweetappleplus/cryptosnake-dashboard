@@ -4,6 +4,7 @@ import { ThemeProvider } from '@material-ui/styles'
 import { theme } from 'lib'
 import routes from 'pages'
 import { Provider } from 'react-redux'
+import store from 'store'
 
 const App = () => {
     return (

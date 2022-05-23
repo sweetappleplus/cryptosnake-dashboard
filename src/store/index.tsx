@@ -1,4 +1,7 @@
 import { createStore, compose, combineReducers, applyMiddleware } from 'redux'
+import createSagaMiddleware from 'redux-saga'
+
+const sagaMiddleware = createSagaMiddleware()
 
 const composeEnhancers =
     typeof window === 'object' && window.__REDUX_DEVTOOLS_EXTENSION_COMPOSE__
@@ -7,6 +10,9 @@ const composeEnhancers =
 
 const rootRedusers = combineReducers({})
 
-const store = createStore(rootRedusers, applyMiddleware(), composeEnhancers)
+const store = createStore(
+    rootRedusers,
+    composeEnhancers(applyMiddleware(sagaMiddleware))
+)
 
 export default store
