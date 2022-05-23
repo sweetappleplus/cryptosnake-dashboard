@@ -3,27 +3,30 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { ThemeProvider } from '@material-ui/styles'
 import { theme } from 'lib'
 import routes from 'pages'
+import { Provider } from 'react-redux'
 
 const App = () => {
     return (
         <BrowserRouter>
-            <ThemeProvider theme={theme}>
-                <Routes>
-                    {routes.map(({ path, Page, name, Layout }) => {
-                        return (
-                            <Route
-                                path={path}
-                                element={
-                                    <Layout>
-                                        <Page />
-                                    </Layout>
-                                }
-                                key={name}
-                            />
-                        )
-                    })}
-                </Routes>
-            </ThemeProvider>
+            <Provider store={store}>
+                <ThemeProvider theme={theme}>
+                    <Routes>
+                        {routes.map(({ path, Page, name, Layout }) => {
+                            return (
+                                <Route
+                                    path={path}
+                                    element={
+                                        <Layout>
+                                            <Page />
+                                        </Layout>
+                                    }
+                                    key={name}
+                                />
+                            )
+                        })}
+                    </Routes>
+                </ThemeProvider>
+            </Provider>
         </BrowserRouter>
     )
 }
