@@ -41,7 +41,7 @@ const Language: FC = () => {
     }
 
     const handleClick = (language: string) => {
-        i18n.changeLanguage(language)
+        i18n.changeLanguage(language.toLowerCase())
         setState({ menuOpened: false })
     }
 
@@ -78,7 +78,7 @@ const Language: FC = () => {
             >
                 {languages.map(
                     (language) =>
-                        language !== i18n.language && (
+                        language !== i18n.language.toUpperCase() && (
                             <MenuItem onClick={() => handleClick(language)}>
                                 {language}
                             </MenuItem>
