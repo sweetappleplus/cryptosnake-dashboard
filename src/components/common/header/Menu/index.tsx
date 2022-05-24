@@ -1,7 +1,6 @@
 import { FC } from 'react'
 import { ReactComponent as NotificationSVG } from 'assets/icons/notification.svg'
 import { ReactComponent as IndicatorSVG } from 'assets/icons/indicator.svg'
-import { ReactComponent as LanguageSVG } from 'assets/icons/language.svg'
 import { ReactComponent as MenuSVG } from 'assets/icons/menu.svg'
 import {
     Avatar,
@@ -10,6 +9,7 @@ import {
     useMediaQuery,
     useTheme,
 } from '@material-ui/core'
+import Language from 'components/common/Language'
 
 const useStyles = makeStyles({
     image: {
@@ -38,7 +38,7 @@ const Menu: FC = () => {
         <Grid container direction="row" alignItems="center">
             {query && (
                 <Grid item>
-                    <LanguageSVG />
+                    <Language />
                 </Grid>
             )}
             <Grid item className={styles.image}>

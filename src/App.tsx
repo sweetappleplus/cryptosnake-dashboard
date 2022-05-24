@@ -5,6 +5,7 @@ import { theme } from 'lib'
 import routes from 'pages'
 import { Provider } from 'react-redux'
 import store from 'store'
+import 'i18n'
 
 const App = () => {
     return (
