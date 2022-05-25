@@ -1,1 +1,19 @@
-{}
+{
+    "INPUT.EMAIL": "Почта",
+    "INPUT.PASSWORD": "Пароль",
+    "INPUT.PHONE": "Номер телефона",
+    "BUTTON.CONNECT": "Подключение с",
+    "BUTTON.PROCEED": "Продолжить",
+    "CONNECT.INSERT": "ВСТАВЬТЕ DAO NFT.",
+    "LOGIN.TITLE": "Войти",
+    "LOGIN.DESCRIPTION": "Продолжить с электронной почтой и паролем",
+    "REGISTRATION.DESCRIPTION.EARN": "Средний игрок зарабатывает",
+    "REGISTRATION.DESCRIPTION.DAY": "в день",
+    "REGISTRATION.DESCRIPTION.LEARN": "Узнать больше",
+    "REGISTRATION.DESCRIPTION.DATA": "Личные данные необходимы для завершения процесса.",
+    "REGISTRATION.TITLE": "Регистрация",
+    "REGISTRATION.INFORMATION": "Заполните личную информацию",
+    "HEADER.PROPERTY": "Установить свойство",
+    "HEADER.SURVEY": "{{network}} голосование",
+    "SIDEBAR.HELP": "Справочный центр"
+}

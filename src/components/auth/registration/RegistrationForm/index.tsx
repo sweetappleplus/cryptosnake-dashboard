@@ -5,6 +5,7 @@ import Input from 'components/common/inputs/Input'
 import { ReactComponent as LoginSVG } from 'assets/icons/login.svg'
 import { ReactComponent as PasswordSVG } from 'assets/icons/password.svg'
 import { ReactComponent as PhoneSVG } from 'assets/icons/phone.svg'
+import { useTranslation } from 'react-i18next'
 
 const useStyles = makeStyles((theme) => ({
     form: {
@@ -41,30 +42,35 @@ const useStyles = makeStyles((theme) => ({
 }))
 
 const RegistrationForm: FC = () => {
+    const { t } = useTranslation()
+
     const styles = useStyles()
 
     return (
         <Grid container className={styles.form}>
             <Grid item className={styles.title}>
-                Sign up
+                {t('REGISTRATION.TITLE')}
             </Grid>
             <Divider className={styles.divider} orientation="horizontal" />
             <Grid item className={styles.text}>
-                Fill the personal information
+                {t('REGISTRATION.INFORMATION')}
             </Grid>
             <Grid item className={styles.description}>
-                Personal data is required to complete the registration process.
+                {t('REGISTRATION.DESCRIPTION.DATA')}
             </Grid>
             <Grid item className={styles.input}>
-                <Input element={<LoginSVG />} placeholder="Your login" />
+                <Input element={<LoginSVG />} placeholder={t('INPUT.EMAIL')} />
             </Grid>
             <Grid item className={styles.input}>
-                <Input element={<PasswordSVG />} placeholder="Password" />
+                <Input
+                    element={<PasswordSVG />}
+                    placeholder={t('INPUT.PASSWORD')}
+                />
             </Grid>
             <Grid item className={styles.input}>
-                <Input element={<PhoneSVG />} placeholder="Phohe number" />
+                <Input element={<PhoneSVG />} placeholder={t('INPUT.PHONE')} />
             </Grid>
-            <Button text="Proceed" />
+            <Button text={t('BUTTON.PROCEED')} />
         </Grid>
     )
 }

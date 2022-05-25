@@ -8,6 +8,7 @@ import {
 } from '@material-ui/core'
 import { ReactComponent as HelpSVG } from 'assets/icons/help.svg'
 import { ReactComponent as ArrawSVG } from 'assets/icons/arraw.svg'
+import { useTranslation } from 'react-i18next'
 
 const useStyles = makeStyles((theme) => ({
     root: {
@@ -26,6 +27,7 @@ const useStyles = makeStyles((theme) => ({
 }))
 
 const Footer: FC = () => {
+    const { t } = useTranslation()
     const styles = useStyles()
     const theme = useTheme()
     const query = useMediaQuery(theme.breakpoints.up('sm'))
@@ -47,7 +49,7 @@ const Footer: FC = () => {
                 </Grid>
                 {query && (
                     <Grid item className={styles.text}>
-                        Help Centre
+                        {t('SIDEBAR.HELP')}
                     </Grid>
                 )}
             </Grid>

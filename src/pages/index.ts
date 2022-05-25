@@ -35,13 +35,16 @@ const authRoutes: RoutesType[] = [
     },
 ]
 
-const routes: RoutesType[] = [
+const mainRoutes: RoutesType[] = [
     {
         path: '/home',
         Page: HomePage,
         name: 'Home',
         Layout: MainLayout,
     },
+]
+
+const routes: RoutesType[] = [
     {
         path: '*',
         Page: NotFoundPage,
@@ -50,6 +53,6 @@ const routes: RoutesType[] = [
     },
 ]
 
-const fullRoutes = [...authRoutes, ...routes]
+const fullRoutes = [...authRoutes, ...mainRoutes, ...routes]
 
 export default fullRoutes
