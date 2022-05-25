@@ -16,7 +16,7 @@ const useStyles = makeStyles((theme) => ({
         color: theme.palette.text.secondary,
 
         '&:hover': {
-            background: theme.palette.background.paper,
+            background: '#8080806e',
         },
     },
     title: {
