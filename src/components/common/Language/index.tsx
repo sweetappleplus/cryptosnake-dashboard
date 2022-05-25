@@ -14,7 +14,17 @@ const useStyles = makeStyles((theme) => ({
     },
     text: {
         color: theme.palette.text.secondary,
+
+        '&:hover': {
+            background: theme.palette.background.paper,
+        },
+    },
+    title: {
+        color: theme.palette.text.secondary,
         padding: '0px 4px',
+    },
+    active: {
+        color: theme.palette.text.primary,
     },
     expand: {
         color: theme.palette.common.white,
@@ -41,7 +51,7 @@ const Language: FC = () => {
     }
 
     const handleClick = (language: string) => {
-        i18n.changeLanguage(language.toLowerCase())
+        i18n.changeLanguage(language)
         setState({ menuOpened: false })
     }
 
@@ -55,7 +65,7 @@ const Language: FC = () => {
                 onClick={handleOpen}
             >
                 <LanguageSVG />
-                <Box className={classes.text}>
+                <Box className={classes.title}>
                     {i18n.language.toUpperCase()}
                 </Box>
                 {menuOpened ? (
@@ -76,14 +86,18 @@ const Language: FC = () => {
                 transformOrigin={{ vertical: 'top', horizontal: 'center' }}
                 onClose={handleClose}
             >
-                {languages.map(
-                    (language) =>
-                        language !== i18n.language.toUpperCase() && (
-                            <MenuItem onClick={() => handleClick(language)}>
-                                {language}
-                            </MenuItem>
-                        )
-                )}
+                {languages.map(({ name, value }) => (
+                    <MenuItem
+                        className={
+                            name === i18n.language
+                                ? classes.active
+                                : classes.text
+                        }
+                        onClick={() => handleClick(name)}
+                    >
+                        {value}
+                    </MenuItem>
+                ))}
             </Menu>
         </>
     )
