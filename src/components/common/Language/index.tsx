@@ -88,6 +88,7 @@ const Language: FC = () => {
             >
                 {languages.map(({ name, value }) => (
                     <MenuItem
+                        key={name}
                         className={
                             name === i18n.language
                                 ? classes.active
