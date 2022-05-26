@@ -32,5 +32,8 @@ export const theme = createTheme({
             main: '#7fff00',
             dark: '#08A848',
         },
+        secondary: {
+            main: '#1E272F',
+        },
     },
 })

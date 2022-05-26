@@ -1,9 +1,11 @@
-import { FC } from 'react'
+import { FC, ReactElement } from 'react'
 import { Grid, makeStyles } from '@material-ui/core'
 import Input from 'components/common/inputs/Input'
 import { ReactComponent as InformationSVG } from 'assets/icons/information.svg'
 
 type PropsType = {
+    startAdornment?: ReactElement
+    endAdornment?: ReactElement
     title: string
     placeholder: string
     info?: boolean
@@ -11,18 +13,13 @@ type PropsType = {
 
 const useStyles = makeStyles((theme) => ({
     root: {
-        zIndex: 1,
-        position: 'absolute',
-        left: 0,
-        top: 0,
-        minHeight: '100%',
-        minWidth: '100%',
+        margin: '8px 0px',
     },
     input: {
         color: theme.palette.text.primary,
         width: '100%',
-        background: '#2D3033',
-        borderRadius: 8,
+        background: theme.palette.secondary.main,
+        borderRadius: 5,
         paddingLeft: 15,
     },
     text: {
@@ -30,11 +27,16 @@ const useStyles = makeStyles((theme) => ({
     },
 }))
 
-const ProfileInput: FC<PropsType> = ({ title, placeholder, info }) => {
+const ProfileInput: FC<PropsType> = ({
+    title,
+    placeholder,
+    info,
+    endAdornment,
+}) => {
     const styles = useStyles()
 
     return (
-        <Grid direction="column">
+        <Grid container direction="column" spacing={2} className={styles.root}>
             <Grid
                 item
                 container
@@ -51,7 +53,11 @@ const ProfileInput: FC<PropsType> = ({ title, placeholder, info }) => {
                 )}
             </Grid>
             <Grid item>
-                <Input placeholder={placeholder} className={styles.input} />
+                <Input
+                    placeholder={placeholder}
+                    className={styles.input}
+                    endAdornment={endAdornment}
+                />
             </Grid>
         </Grid>
     )

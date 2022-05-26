@@ -59,16 +59,22 @@ const RegistrationForm: FC = () => {
                 {t('REGISTRATION.DESCRIPTION.DATA')}
             </Grid>
             <Grid item className={styles.input}>
-                <Input element={<LoginSVG />} placeholder={t('INPUT.EMAIL')} />
+                <Input
+                    startAdornment={<LoginSVG />}
+                    placeholder={t('INPUT.EMAIL')}
+                />
             </Grid>
             <Grid item className={styles.input}>
                 <Input
-                    element={<PasswordSVG />}
+                    startAdornment={<PasswordSVG />}
                     placeholder={t('INPUT.PASSWORD')}
                 />
             </Grid>
             <Grid item className={styles.input}>
-                <Input element={<PhoneSVG />} placeholder={t('INPUT.PHONE')} />
+                <Input
+                    startAdornment={<PhoneSVG />}
+                    placeholder={t('INPUT.PHONE')}
+                />
             </Grid>
             <Button text={t('BUTTON.PROCEED')} />
         </Grid>

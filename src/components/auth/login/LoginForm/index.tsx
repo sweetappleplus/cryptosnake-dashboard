@@ -49,11 +49,14 @@ const LoginForm: FC = () => {
                 {t('LOGIN.DESCRIPTION')}
             </Grid>
             <Grid item className={styles.input}>
-                <Input element={<LoginSVG />} placeholder={t('INPUT.EMAIL')} />
+                <Input
+                    startAdornment={<LoginSVG />}
+                    placeholder={t('INPUT.EMAIL')}
+                />
             </Grid>
             <Grid item className={styles.input}>
                 <Input
-                    element={<PasswordSVG />}
+                    startAdornment={<PasswordSVG />}
                     placeholder={t('INPUT.PASSWORD')}
                 />
             </Grid>

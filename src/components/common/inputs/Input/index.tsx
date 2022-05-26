@@ -1,8 +1,9 @@
-import { IconButton, InputBase, makeStyles, Paper } from '@material-ui/core'
+import { InputBase, makeStyles, Paper } from '@material-ui/core'
 import { FC, ReactElement } from 'react'
 
 type PropsType = {
-    element?: ReactElement
+    startAdornment?: ReactElement
+    endAdornment?: ReactElement
     placeholder: string
     className?: string
 }
@@ -20,15 +21,21 @@ const useStyles = makeStyles((theme) => ({
     },
 }))
 
-const Input: FC<PropsType> = ({ element, placeholder, className }) => {
+const Input: FC<PropsType> = ({
+    startAdornment,
+    placeholder,
+    className,
+    endAdornment,
+}) => {
     const styles = useStyles()
 
     return (
         <Paper component="form" className={styles.paper}>
-            {element && <IconButton>{element}</IconButton>}
             <InputBase
                 className={className || styles.input}
                 placeholder={placeholder}
+                startAdornment={startAdornment}
+                endAdornment={endAdornment}
             />
         </Paper>
     )

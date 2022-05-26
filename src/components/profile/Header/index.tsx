@@ -8,26 +8,14 @@ type PropsType = {
 
 const useStyles = makeStyles((theme) => ({
     root: {
-        zIndex: 1,
-        position: 'absolute',
-        left: 0,
-        top: 0,
-        minHeight: '100%',
-        minWidth: '100%',
-        background: theme.palette.background.paper,
-    },
-    header: {
         position: 'relative',
         height: 50,
-    },
-    box: {
-        background: '#1E272F',
     },
     icon: {
         display: 'flex',
         justifyContent: 'center',
         alignItems: 'center',
-        background: '#1E272F',
+        background: theme.palette.background.default,
         height: 30,
         width: 30,
         position: 'absolute',
@@ -41,7 +29,7 @@ const ProfileHeader: FC<PropsType> = ({ setIsEditProfile }) => {
     const styles = useStyles()
 
     return (
-        <Box className={styles.header}>
+        <Box className={styles.root}>
             <Box
                 className={styles.icon}
                 onClick={() => setIsEditProfile(false)}
