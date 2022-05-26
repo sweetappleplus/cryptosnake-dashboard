@@ -1,18 +1,27 @@
-import { Grid } from '@material-ui/core'
+import { Grid, makeStyles } from '@material-ui/core'
 import { FC, ReactElement } from 'react'
 
 type PropsType = {
     children: ReactElement | (ReactElement | boolean)[]
+    className?: string
 }
 
-const CenterLayout: FC<PropsType> = ({ children }) => {
+const useStyles = makeStyles((theme) => ({
+    root: {
+        minHeight: '100vh',
+    },
+}))
+
+const CenterLayout: FC<PropsType> = ({ children, className }) => {
+    const styles = useStyles()
+
     return (
         <Grid
             container
             direction="row"
             justifyContent="center"
             alignItems="center"
-            style={{ minHeight: '100vh' }}
+            className={className || styles.root}
         >
             {children}
         </Grid>

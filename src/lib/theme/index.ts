@@ -21,6 +21,7 @@ export const theme = createTheme({
         text: {
             primary: '#ffffff',
             secondary: '#808080',
+            hint: '#D3D3D3',
         },
         background: {
             default: '#080D12',

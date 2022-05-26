@@ -1,6 +1,5 @@
-import { FC } from 'react'
-import CenterLayout from 'components/common/layouts/CenterLayout'
 import { Box, makeStyles } from '@material-ui/core'
+import { FC } from 'react'
 import { ReactComponent as CloseSVG } from 'assets/icons/close.svg'
 
 type PropsType = {
@@ -17,33 +16,40 @@ const useStyles = makeStyles((theme) => ({
         minWidth: '100%',
         background: theme.palette.background.paper,
     },
-    image: {
+    header: {
         position: 'relative',
-        height: 25,
-        width: 25,
-        margin: '0px 20px',
+        height: 50,
     },
-    notification: {
-        width: '100%',
-        height: '100%',
+    box: {
+        background: '#1E272F',
     },
-    indicator: {
+    icon: {
+        display: 'flex',
+        justifyContent: 'center',
+        alignItems: 'center',
+        background: '#1E272F',
+        height: 30,
+        width: 30,
         position: 'absolute',
         top: 0,
         right: 0,
+        borderRadius: 15,
     },
 }))
 
-const ProfileModal: FC<PropsType> = ({ setIsEditProfile }) => {
+const ProfileHeader: FC<PropsType> = ({ setIsEditProfile }) => {
     const styles = useStyles()
 
     return (
-        <Box className={styles.root}>
-            <CenterLayout>
-                <CloseSVG onClick={() => setIsEditProfile(false)} />
-            </CenterLayout>
+        <Box className={styles.header}>
+            <Box
+                className={styles.icon}
+                onClick={() => setIsEditProfile(false)}
+            >
+                <CloseSVG />
+            </Box>
         </Box>
     )
 }
 
-export default ProfileModal
+export default ProfileHeader
