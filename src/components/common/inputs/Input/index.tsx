@@ -6,6 +6,7 @@ type PropsType = {
     endAdornment?: ReactElement
     placeholder: string
     className?: string
+    disabled?: boolean
 }
 
 const useStyles = makeStyles((theme) => ({
@@ -26,12 +27,14 @@ const Input: FC<PropsType> = ({
     placeholder,
     className,
     endAdornment,
+    disabled,
 }) => {
     const styles = useStyles()
 
     return (
         <Paper component="form" className={styles.paper}>
             <InputBase
+                disabled={disabled}
                 className={className || styles.input}
                 placeholder={placeholder}
                 startAdornment={startAdornment}

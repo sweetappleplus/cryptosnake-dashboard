@@ -76,6 +76,7 @@ const ProfileModal: FC<PropsType> = ({ setIsEditProfile }) => {
                         info
                     />
                     <ProfileInput
+                        disabled
                         title={t('PROFILE.WALLET')}
                         placeholder="0xBa1175C58e66D970469Dd4d587112bfBdd2b834B"
                         info

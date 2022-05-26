@@ -9,6 +9,7 @@ type PropsType = {
     title: string
     placeholder: string
     info?: boolean
+    disabled?: boolean
 }
 
 const useStyles = makeStyles((theme) => ({
@@ -32,6 +33,7 @@ const ProfileInput: FC<PropsType> = ({
     placeholder,
     info,
     endAdornment,
+    disabled,
 }) => {
     const styles = useStyles()
 
@@ -54,6 +56,7 @@ const ProfileInput: FC<PropsType> = ({
             </Grid>
             <Grid item>
                 <Input
+                    disabled={disabled}
                     placeholder={placeholder}
                     className={styles.input}
                     endAdornment={endAdornment}
