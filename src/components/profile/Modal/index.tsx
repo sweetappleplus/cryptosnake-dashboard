@@ -4,6 +4,7 @@ import { Box, Grid, makeStyles } from '@material-ui/core'
 import { ProfileHeader, ProfileInput, ProfileMenu } from 'components/profile'
 import { ReactComponent as CopySVG } from 'assets/icons/copy.svg'
 import Button from 'components/common/buttons/Button'
+import { useTranslation } from 'react-i18next'
 
 type PropsType = {
     setIsEditProfile: (isEdit: boolean) => void
@@ -20,6 +21,7 @@ const useStyles = makeStyles((theme) => ({
         background: theme.palette.background.paper,
     },
     title: {
+        color: theme.palette.text.primary,
         fontSize: '25px',
     },
     main: {
@@ -40,6 +42,7 @@ const useStyles = makeStyles((theme) => ({
 }))
 
 const ProfileModal: FC<PropsType> = ({ setIsEditProfile }) => {
+    const { t } = useTranslation()
     const styles = useStyles()
 
     return (
@@ -48,7 +51,7 @@ const ProfileModal: FC<PropsType> = ({ setIsEditProfile }) => {
                 <ProfileHeader setIsEditProfile={setIsEditProfile} />
                 <Grid container direction="column" className={styles.main}>
                     <Grid item className={styles.title}>
-                        Edit profile
+                        {t('PROFILE.TITLE')}
                     </Grid>
                     <Grid item className={styles.menu}>
                         <ProfileMenu />
@@ -56,24 +59,31 @@ const ProfileModal: FC<PropsType> = ({ setIsEditProfile }) => {
                     <Grid container direction="row" spacing={2}>
                         <Grid item>
                             <ProfileInput
-                                title="Display name"
-                                placeholder="Name"
+                                title={t('PROFILE.NAME')}
+                                placeholder={t('INPUT.NAME')}
                             />
                         </Grid>
                         <Grid item>
-                            <ProfileInput title="Phone" placeholder="Phone" />
+                            <ProfileInput
+                                title={t('PROFILE.PHONE')}
+                                placeholder={t('INPUT.PHONE')}
+                            />
                         </Grid>
                     </Grid>
-                    <ProfileInput title="Email" placeholder="Email" info />
                     <ProfileInput
-                        title="Wallet addres"
+                        title={t('PROFILE.EMAIL')}
+                        placeholder={t('INPUT.EMAIL')}
+                        info
+                    />
+                    <ProfileInput
+                        title={t('PROFILE.WALLET')}
                         placeholder="0xBa1175C58e66D970469Dd4d587112bfBdd2b834B"
                         info
                         endAdornment={<CopySVG />}
                     />
                     <Grid className={styles.box}>
                         <Box className={styles.button}>
-                            <Button text="Save" />
+                            <Button text={t('BUTTOM.SAVE')} />
                         </Box>
                     </Grid>
                 </Grid>

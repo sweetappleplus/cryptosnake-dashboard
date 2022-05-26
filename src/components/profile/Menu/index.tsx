@@ -1,6 +1,7 @@
 import { FC } from 'react'
 import { Avatar, Grid, makeStyles } from '@material-ui/core'
 import Button from 'components/common/buttons/Button'
+import { useTranslation } from 'react-i18next'
 
 const useStyles = makeStyles((theme) => ({
     avatar: {
@@ -17,6 +18,7 @@ const useStyles = makeStyles((theme) => ({
 }))
 
 const ProfileMenu: FC = () => {
+    const { t } = useTranslation()
     const styles = useStyles()
 
     return (
@@ -25,10 +27,10 @@ const ProfileMenu: FC = () => {
                 <Avatar className={styles.avatar} />
             </Grid>
             <Grid item className={styles.upload}>
-                <Button text="Upload new" />
+                <Button text={t('BUTTON.UPLOAD')} />
             </Grid>
             <Grid item>
-                <Button text="Delete" className={styles.delete} />
+                <Button text={t('BUTTON.DELETE')} className={styles.delete} />
             </Grid>
         </Grid>
     )

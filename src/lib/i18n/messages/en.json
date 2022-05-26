@@ -1,9 +1,13 @@
 {
-    "INPUT.EMAIL": "Login",
-    "INPUT.PASSWORD": "Password",
+    "INPUT.EMAIL": "Your email",
+    "INPUT.PASSWORD": "Your password",
+    "INPUT.NAME": "Your name",
     "INPUT.PHONE": "Phone number",
     "BUTTON.CONNECT": "Connect with",
     "BUTTON.PROCEED": "Proceed",
+    "BUTTON.UPLOAD": "Upload new",
+    "BUTTON.DELETE": "Delete",
+    "BUTTOM.SAVE": "Save",
     "CONNECT.INSERT": "INSERT DAO NFT.",
     "LOGIN.TITLE": "Sign in",
     "LOGIN.DESCRIPTION": "Continue with email and password",
@@ -15,5 +19,10 @@
     "REGISTRATION.INFORMATION": "Fill the personal information",
     "HEADER.PROPERTY": "Set property",
     "HEADER.SURVEY": "{{network}} survey",
-    "SIDEBAR.HELP": "Help centre"
+    "SIDEBAR.HELP": "Help centre",
+    "PROFILE.TITLE": "Edit profile",
+    "PROFILE.NAME": "Display name",
+    "PROFILE.PHONE": "Phone",
+    "PROFILE.EMAIL": "Email",
+    "PROFILE.WALLET": "Wallet addres"
 }
