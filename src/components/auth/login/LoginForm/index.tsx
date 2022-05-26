@@ -4,6 +4,7 @@ import Button from 'components/common/buttons/Button'
 import Input from 'components/common/inputs/Input'
 import { ReactComponent as LoginSVG } from 'assets/icons/login.svg'
 import { ReactComponent as PasswordSVG } from 'assets/icons/password.svg'
+import { useTranslation } from 'react-i18next'
 
 const useStyles = makeStyles((theme) => ({
     form: {
@@ -35,24 +36,28 @@ const useStyles = makeStyles((theme) => ({
 }))
 
 const LoginForm: FC = () => {
+    const { t } = useTranslation()
     const styles = useStyles()
 
     return (
         <Grid container className={styles.form}>
             <Grid item className={styles.title}>
-                Sign in
+                {t('LOGIN.TITLE')}
             </Grid>
             <Divider className={styles.divider} orientation="horizontal" />
             <Grid item className={styles.text}>
-                Continue with email and password
+                {t('LOGIN.DESCRIPTION')}
             </Grid>
             <Grid item className={styles.input}>
-                <Input element={<LoginSVG />} placeholder="Login" />
+                <Input element={<LoginSVG />} placeholder={t('INPUT.EMAIL')} />
             </Grid>
             <Grid item className={styles.input}>
-                <Input element={<PasswordSVG />} placeholder="Password" />
+                <Input
+                    element={<PasswordSVG />}
+                    placeholder={t('INPUT.PASSWORD')}
+                />
             </Grid>
-            <Button text="Proceed" />
+            <Button text={t('BUTTON.PROCEED')} />
         </Grid>
     )
 }

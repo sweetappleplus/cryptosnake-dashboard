@@ -1,7 +1,7 @@
 import { FC } from 'react'
 import { ReactComponent as TokenSVG } from 'assets/icons/SNK.svg'
-import { ReactComponent as LanguageSVG } from 'assets/icons/language.svg'
-import { makeStyles } from '@material-ui/core'
+import { Box, makeStyles } from '@material-ui/core'
+import Language from 'components/common/Language'
 
 const useStyles = makeStyles({
     token: {
@@ -22,7 +22,9 @@ const Header: FC = () => {
     return (
         <>
             <TokenSVG className={styles.token} />
-            <LanguageSVG className={styles.language} />
+            <Box component="span" className={styles.language}>
+                <Language />
+            </Box>
         </>
     )
 }

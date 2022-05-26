@@ -1,6 +1,7 @@
 import { FC } from 'react'
 import { Box, Grid, makeStyles } from '@material-ui/core'
 import MetaMaskButton from 'components/common/buttons/MetaMaskButton'
+import { useTranslation } from 'react-i18next'
 
 const useStyles = makeStyles((theme) => ({
     root: {
@@ -33,6 +34,7 @@ const useStyles = makeStyles((theme) => ({
 }))
 
 const ConnectPage: FC = () => {
+    const { t } = useTranslation()
     const styles = useStyles()
 
     return (
@@ -49,7 +51,7 @@ const ConnectPage: FC = () => {
             <Grid item className={styles.title}>
                 SNAKE
             </Grid>
-            <Box className={styles.text}>INSERT DAO NFT.</Box>
+            <Box className={styles.text}>{t('CONNECT.INSERT')}</Box>
             <MetaMaskButton />
         </Grid>
     )

@@ -1,5 +1,6 @@
 import { FC } from 'react'
 import { Box, makeStyles } from '@material-ui/core'
+import { useTranslation } from 'react-i18next'
 
 const useStyles = makeStyles((theme) => ({
     title: {
@@ -19,12 +20,15 @@ const useStyles = makeStyles((theme) => ({
 }))
 
 const Survey: FC = () => {
+    const { t } = useTranslation()
     const styles = useStyles()
 
     return (
         <Box>
-            <Box className={styles.title}>Set property</Box>
-            <Box className={styles.text}>Telegram survey</Box>
+            <Box className={styles.title}>{t('HEADER.PROPERTY')}</Box>
+            <Box className={styles.text}>
+                {t('HEADER.SURVEY', { network: 'Telegram' })}
+            </Box>
         </Box>
     )
 }

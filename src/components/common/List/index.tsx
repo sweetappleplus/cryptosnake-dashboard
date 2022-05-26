@@ -35,7 +35,7 @@ const List: FC<PropsType> = ({ data }) => {
             <ListMUI component="nav" aria-label="main mailbox folders">
                 {data.map(({ text, Icon }) => {
                     return (
-                        <ListItem button>
+                        <ListItem button key={text}>
                             <ListItemIcon>
                                 <Icon />
                             </ListItemIcon>

@@ -1,5 +1,6 @@
 import { Grid, makeStyles } from '@material-ui/core'
 import { FC } from 'react'
+import { useTranslation } from 'react-i18next'
 
 const useStyles = makeStyles((theme) => ({
     root: {
@@ -28,12 +29,14 @@ const useStyles = makeStyles((theme) => ({
 }))
 
 const RegistrationSidebar: FC = () => {
+    const { t } = useTranslation()
+
     const styles = useStyles()
 
     return (
         <Grid container className={styles.root}>
             <Grid item className={styles.text}>
-                An average player earns
+                {t('REGISTRATION.DESCRIPTION.EARN')}
             </Grid>
             <Grid container direction="row">
                 <Grid item className={styles.number}>
@@ -43,7 +46,7 @@ const RegistrationSidebar: FC = () => {
                     SNK
                 </Grid>
                 <Grid item className={styles.text}>
-                    / day
+                    / {t('REGISTRATION.DESCRIPTION.DAY')}
                 </Grid>
             </Grid>
             <Grid item className={styles.description}>
@@ -51,7 +54,7 @@ const RegistrationSidebar: FC = () => {
                 lacus faucibus sed nulla lorem
             </Grid>
             <Grid item className={styles.link}>
-                Learn more
+                {t('REGISTRATION.DESCRIPTION.LEARN')}
             </Grid>
         </Grid>
     )

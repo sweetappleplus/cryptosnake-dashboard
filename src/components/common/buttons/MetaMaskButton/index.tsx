@@ -2,6 +2,7 @@ import { Button, makeStyles } from '@material-ui/core'
 import React from 'react'
 import { ReactComponent as MetamaskSVG } from 'assets/icons/metamask.svg'
 import { useNavigate } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 
 const useStyles = makeStyles((theme) => ({
     button: {
@@ -14,6 +15,7 @@ const useStyles = makeStyles((theme) => ({
 }))
 
 const MetaMaskButton = () => {
+    const { t } = useTranslation()
     const styles = useStyles()
     const navigate = useNavigate()
 
@@ -35,7 +37,7 @@ const MetaMaskButton = () => {
             className={styles.button}
             endIcon={<MetamaskSVG />}
         >
-            Connect with
+            {t('BUTTON.CONNECT')}
         </Button>
     )
 }

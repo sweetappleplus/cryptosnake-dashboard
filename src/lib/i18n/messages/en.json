@@ -1,0 +1,19 @@
+{
+    "INPUT.EMAIL": "Login",
+    "INPUT.PASSWORD": "Password",
+    "INPUT.PHONE": "Phone number",
+    "BUTTON.CONNECT": "Connect with",
+    "BUTTON.PROCEED": "Proceed",
+    "CONNECT.INSERT": "INSERT DAO NFT.",
+    "LOGIN.TITLE": "Sign in",
+    "LOGIN.DESCRIPTION": "Continue with email and password",
+    "REGISTRATION.DESCRIPTION.EARN": "An average player earns",
+    "REGISTRATION.DESCRIPTION.DAY": "day",
+    "REGISTRATION.DESCRIPTION.LEARN": "Learn more",
+    "REGISTRATION.DESCRIPTION.DATA": "Personal data is required to complete the registration process.",
+    "REGISTRATION.TITLE": "Sign up",
+    "REGISTRATION.INFORMATION": "Fill the personal information",
+    "HEADER.PROPERTY": "Set property",
+    "HEADER.SURVEY": "{{network}} survey",
+    "SIDEBAR.HELP": "Help centre"
+}
