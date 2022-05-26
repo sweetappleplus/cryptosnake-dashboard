@@ -13,7 +13,7 @@ type PropsType = {
 
 const useStyles = makeStyles((theme) => ({
     root: {
-        margin: '8px 0px',
+        margin: '6px 0px',
     },
     input: {
         color: theme.palette.text.primary,

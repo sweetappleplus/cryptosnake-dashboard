@@ -4,8 +4,8 @@ import Button from 'components/common/buttons/Button'
 
 const useStyles = makeStyles((theme) => ({
     avatar: {
-        width: '70px',
-        height: '70px',
+        width: '60px',
+        height: '60px',
     },
     upload: {
         marginLeft: '20px',

@@ -1,6 +1,11 @@
 import { createTheme } from '@material-ui/core'
 
 export const theme = createTheme({
+    typography: {
+        button: {
+            textTransform: 'none',
+        },
+    },
     breakpoints: {
         values: {
             xs: 320,

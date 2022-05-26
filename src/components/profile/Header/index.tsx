@@ -9,7 +9,7 @@ type PropsType = {
 const useStyles = makeStyles((theme) => ({
     root: {
         position: 'relative',
-        height: 50,
+        height: 40,
     },
     icon: {
         display: 'flex',

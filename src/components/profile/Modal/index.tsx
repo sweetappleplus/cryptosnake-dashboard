@@ -19,12 +19,23 @@ const useStyles = makeStyles((theme) => ({
         minWidth: '100%',
         background: theme.palette.background.paper,
     },
+    title: {
+        fontSize: '25px',
+    },
     main: {
         padding: '15px 30px',
         background: theme.palette.background.default,
     },
+    box: {
+        display: 'flex',
+        justifyContent: 'end',
+    },
     button: {
+        padding: 10,
         width: '30%',
+    },
+    menu: {
+        margin: '10px 0px',
     },
 }))
 
@@ -36,8 +47,10 @@ const ProfileModal: FC<PropsType> = ({ setIsEditProfile }) => {
             <Grid>
                 <ProfileHeader setIsEditProfile={setIsEditProfile} />
                 <Grid container direction="column" className={styles.main}>
-                    <Grid item>Edit profile</Grid>
-                    <Grid item>
+                    <Grid item className={styles.title}>
+                        Edit profile
+                    </Grid>
+                    <Grid item className={styles.menu}>
                         <ProfileMenu />
                     </Grid>
                     <Grid container direction="row" spacing={2}>
@@ -58,9 +71,11 @@ const ProfileModal: FC<PropsType> = ({ setIsEditProfile }) => {
                         info
                         endAdornment={<CopySVG />}
                     />
-                    <Box className={styles.button}>
-                        <Button text="Save" />
-                    </Box>
+                    <Grid className={styles.box}>
+                        <Box className={styles.button}>
+                            <Button text="Save" />
+                        </Box>
+                    </Grid>
                 </Grid>
             </Grid>
         </CenterLayout>
