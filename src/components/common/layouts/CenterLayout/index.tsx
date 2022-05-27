@@ -1,4 +1,5 @@
 import { Grid, makeStyles } from '@material-ui/core'
+import clsx from 'clsx'
 import { FC, ReactElement } from 'react'
 
 type PropsType = {
@@ -21,7 +22,7 @@ const CenterLayout: FC<PropsType> = ({ children, className }) => {
             direction="row"
             justifyContent="center"
             alignItems="center"
-            className={className || styles.root}
+            className={clsx(className, styles.root)}
         >
             {children}
         </Grid>

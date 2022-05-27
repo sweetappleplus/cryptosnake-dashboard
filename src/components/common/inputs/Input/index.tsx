@@ -1,4 +1,5 @@
 import { InputBase, makeStyles, Paper } from '@material-ui/core'
+import clsx from 'clsx'
 import { FC, ReactElement } from 'react'
 
 type PropsType = {
@@ -35,7 +36,7 @@ const Input: FC<PropsType> = ({
         <Paper component="form" className={styles.paper}>
             <InputBase
                 disabled={disabled}
-                className={className || styles.input}
+                className={clsx(className, styles.input)}
                 placeholder={placeholder}
                 startAdornment={startAdornment}
                 endAdornment={endAdornment}

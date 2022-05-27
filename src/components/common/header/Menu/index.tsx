@@ -37,7 +37,7 @@ const Menu: FC = () => {
     const [isEditProfile, setIsEditProfile] = useState(false)
 
     return isEditProfile ? (
-        <ProfileModal setIsEditProfile={setIsEditProfile} />
+        <ProfileModal onClose={setIsEditProfile} />
     ) : (
         <Grid container direction="row" alignItems="center">
             {query && (

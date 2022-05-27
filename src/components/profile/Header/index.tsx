@@ -3,7 +3,7 @@ import { FC } from 'react'
 import { ReactComponent as CloseSVG } from 'assets/icons/close.svg'
 
 type PropsType = {
-    setIsEditProfile: (isEdit: boolean) => void
+    onClose: (isEdit: boolean) => void
 }
 
 const useStyles = makeStyles((theme) => ({
@@ -25,15 +25,12 @@ const useStyles = makeStyles((theme) => ({
     },
 }))
 
-const ProfileHeader: FC<PropsType> = ({ setIsEditProfile }) => {
+const ProfileHeader: FC<PropsType> = ({ onClose }) => {
     const styles = useStyles()
 
     return (
         <Box className={styles.root}>
-            <Box
-                className={styles.icon}
-                onClick={() => setIsEditProfile(false)}
-            >
+            <Box className={styles.icon} onClick={() => onClose(false)}>
                 <CloseSVG />
             </Box>
         </Box>
