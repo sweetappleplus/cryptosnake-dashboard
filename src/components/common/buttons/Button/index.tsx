@@ -1,7 +1,9 @@
 import { Button as MaterialButton, makeStyles } from '@material-ui/core'
+import clsx from 'clsx'
 import { FC } from 'react'
 
 type PropsType = {
+    buttonClass?: string
     text: string
 }
 
@@ -17,10 +19,14 @@ const useStyles = makeStyles((theme) => ({
     },
 }))
 
-const Button: FC<PropsType> = ({ text }) => {
+const Button: FC<PropsType> = ({ text, buttonClass }) => {
     const styles = useStyles()
 
-    return <MaterialButton className={styles.button}>{text}</MaterialButton>
+    return (
+        <MaterialButton className={clsx(buttonClass, styles.button)}>
+            {text}
+        </MaterialButton>
+    )
 }
 
 export default Button

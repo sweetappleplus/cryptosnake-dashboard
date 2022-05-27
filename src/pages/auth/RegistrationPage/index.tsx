@@ -6,7 +6,7 @@ import {
     useTheme,
 } from '@material-ui/core'
 import { FC } from 'react'
-import Header from 'components/auth/Header'
+import AuthHeader from 'components/auth/Header'
 import CenterLayout from 'components/common/layouts/CenterLayout'
 import RegistrationForm from 'components/auth/registration/RegistrationForm'
 import RegistrationSidebar from 'components/auth/registration/RegistrationSidebar'
@@ -31,7 +31,7 @@ const RegistrationPage: FC = () => {
     return (
         <Box className={styles.root}>
             <CenterLayout>
-                <Header />
+                <AuthHeader />
                 {query && (
                     <Grid item xs={4}>
                         <Box className={styles.sidebar}>

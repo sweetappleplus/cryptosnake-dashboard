@@ -16,7 +16,7 @@ const useStyles = makeStyles({
     },
 })
 
-const Header: FC = () => {
+const AuthHeader: FC = () => {
     const styles = useStyles()
 
     return (
@@ -29,4 +29,4 @@ const Header: FC = () => {
     )
 }
 
-export default Header
+export default AuthHeader

@@ -1,4 +1,4 @@
-import { FC } from 'react'
+import { FC, useState } from 'react'
 import { ReactComponent as NotificationSVG } from 'assets/icons/notification.svg'
 import { ReactComponent as IndicatorSVG } from 'assets/icons/indicator.svg'
 import { ReactComponent as MenuSVG } from 'assets/icons/menu.svg'
@@ -10,6 +10,7 @@ import {
     useTheme,
 } from '@material-ui/core'
 import Language from 'components/common/Language'
+import { ProfileModal } from 'components/profile'
 
 const useStyles = makeStyles({
     image: {
@@ -33,8 +34,11 @@ const Menu: FC = () => {
     const theme = useTheme()
     const query = useMediaQuery(theme.breakpoints.up('sm'))
     const styles = useStyles()
+    const [isEditProfile, setIsEditProfile] = useState(false)
 
-    return (
+    return isEditProfile ? (
+        <ProfileModal onClose={setIsEditProfile} />
+    ) : (
         <Grid container direction="row" alignItems="center">
             {query && (
                 <Grid item>
@@ -47,7 +51,10 @@ const Menu: FC = () => {
             </Grid>
             {query ? (
                 <Grid item>
-                    <Avatar alt="Avatar" />
+                    <Avatar
+                        alt="Avatar"
+                        onClick={() => setIsEditProfile(true)}
+                    />
                 </Grid>
             ) : (
                 <Grid item>
