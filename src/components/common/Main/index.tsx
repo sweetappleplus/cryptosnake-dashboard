@@ -29,10 +29,8 @@ const Main: FC<PropsType> = ({ children }) => {
             <Grid item className={styles.breadcrumb}>
                 <Breadcrumb />
             </Grid>
-            <Grid item container>
-                <Grid item className={styles.main}>
-                    {children}
-                </Grid>
+            <Grid item className={styles.main}>
+                {children}
             </Grid>
         </Grid>
     )

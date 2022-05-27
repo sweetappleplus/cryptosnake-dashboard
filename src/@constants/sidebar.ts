@@ -1,8 +1,8 @@
 import { ReactComponent as HomeSVG } from 'assets/icons/home.svg'
-import { ReactComponent as StatisticsSVG } from 'assets/icons/statistics.svg'
-import { ReactComponent as WalletSVG } from 'assets/icons/wallet.svg'
-import { ReactComponent as TasksSVG } from 'assets/icons/tasks.svg'
-import { ReactComponent as DaoSVG } from 'assets/icons/DAO.svg'
+import { ReactComponent as StatisticsSVG } from 'assets/icons/sidebar/statistics.svg'
+import { ReactComponent as WalletSVG } from 'assets/icons/sidebar/wallet.svg'
+import { ReactComponent as TasksSVG } from 'assets/icons/sidebar/tasks.svg'
+import { ReactComponent as DaoSVG } from 'assets/icons/sidebar/DAO.svg'
 import { FC } from 'react'
 
 export type SidebarMenuType = {
