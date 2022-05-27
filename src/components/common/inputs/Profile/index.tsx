@@ -58,7 +58,7 @@ const ProfileInput: FC<PropsType> = ({
                 <Input
                     disabled={disabled}
                     placeholder={placeholder}
-                    className={styles.input}
+                    inputClass={styles.input}
                     endAdornment={endAdornment}
                 />
             </Grid>

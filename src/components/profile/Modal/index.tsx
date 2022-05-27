@@ -60,7 +60,7 @@ const ProfileModal: FC<PropsType> = ({ onClose }) => {
     const styles = useStyles()
 
     return (
-        <CenterLayout className={styles.root}>
+        <CenterLayout layoutClass={styles.root}>
             <Grid>
                 <ProfileHeader onClose={onClose} />
                 <Grid container direction="column" className={styles.main}>
@@ -78,7 +78,7 @@ const ProfileModal: FC<PropsType> = ({ onClose }) => {
                             <Grid item>
                                 <Button
                                     text={t('BUTTON.DELETE')}
-                                    className={styles.delete}
+                                    buttonClass={styles.delete}
                                 />
                             </Grid>
                         </Grid>
@@ -112,7 +112,7 @@ const ProfileModal: FC<PropsType> = ({ onClose }) => {
                     <Grid className={styles.box}>
                         <Button
                             text={t('BUTTOM.SAVE')}
-                            className={styles.button}
+                            buttonClass={styles.button}
                         />
                     </Grid>
                 </Grid>

@@ -4,7 +4,7 @@ import { FC, ReactElement } from 'react'
 
 type PropsType = {
     children: ReactElement | (ReactElement | boolean)[]
-    className?: string
+    layoutClass?: string
 }
 
 const useStyles = makeStyles((theme) => ({
@@ -13,7 +13,7 @@ const useStyles = makeStyles((theme) => ({
     },
 }))
 
-const CenterLayout: FC<PropsType> = ({ children, className }) => {
+const CenterLayout: FC<PropsType> = ({ children, layoutClass }) => {
     const styles = useStyles()
 
     return (
@@ -22,7 +22,7 @@ const CenterLayout: FC<PropsType> = ({ children, className }) => {
             direction="row"
             justifyContent="center"
             alignItems="center"
-            className={clsx(className, styles.root)}
+            className={clsx(layoutClass, styles.root)}
         >
             {children}
         </Grid>

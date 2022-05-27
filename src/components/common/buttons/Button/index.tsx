@@ -3,7 +3,7 @@ import clsx from 'clsx'
 import { FC } from 'react'
 
 type PropsType = {
-    className?: string
+    buttonClass?: string
     text: string
 }
 
@@ -19,11 +19,11 @@ const useStyles = makeStyles((theme) => ({
     },
 }))
 
-const Button: FC<PropsType> = ({ text, className }) => {
+const Button: FC<PropsType> = ({ text, buttonClass }) => {
     const styles = useStyles()
 
     return (
-        <MaterialButton className={clsx(className, styles.button)}>
+        <MaterialButton className={clsx(buttonClass, styles.button)}>
             {text}
         </MaterialButton>
     )
