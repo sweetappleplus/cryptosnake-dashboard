@@ -20,9 +20,9 @@ const ReferralLinks: FC = () => {
             <Grid item className={styles.title}>
                 Referral links
             </Grid>
-            <ReferralLink main name="name" link="https://" />
-            <ReferralLink name="name" link="https://" />
-            <ReferralLink name="name" link="https://" />
+            <ReferralLink main name="Cryptosnake" link="https://cryptosnake" />
+            <ReferralLink name="Discord" link="https://discord" />
+            <ReferralLink name="Telegram" link="https://telegram" />
         </Grid>
     )
 }
