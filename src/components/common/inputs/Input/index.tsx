@@ -1,31 +1,46 @@
-import { IconButton, InputBase, makeStyles, Paper } from '@material-ui/core'
+import { InputBase, makeStyles, Paper } from '@material-ui/core'
+import clsx from 'clsx'
 import { FC, ReactElement } from 'react'
 
 type PropsType = {
-    element: ReactElement
+    startAdornment?: ReactElement
+    endAdornment?: ReactElement
     placeholder: string
+    inputClass?: string
+    disabled?: boolean
 }
 
-const useStyles = makeStyles({
+const useStyles = makeStyles((theme) => ({
     paper: {
         display: 'flex',
         alignItems: 'center',
         width: '100%',
-        background: 'black',
+        background: theme.palette.background.paper,
     },
     input: {
-        color: 'white',
+        color: theme.palette.text.primary,
         width: '100%',
     },
-})
+}))
 
-const Input: FC<PropsType> = ({ element, placeholder }) => {
+const Input: FC<PropsType> = ({
+    startAdornment,
+    placeholder,
+    inputClass,
+    endAdornment,
+    disabled,
+}) => {
     const styles = useStyles()
 
     return (
         <Paper component="form" className={styles.paper}>
-            <IconButton>{element}</IconButton>
-            <InputBase className={styles.input} placeholder={placeholder} />
+            <InputBase
+                disabled={disabled}
+                className={clsx(inputClass, styles.input)}
+                placeholder={placeholder}
+                startAdornment={startAdornment}
+                endAdornment={endAdornment}
+            />
         </Paper>
     )
 }

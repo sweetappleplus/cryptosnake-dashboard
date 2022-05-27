@@ -1,9 +1,13 @@
 {
-    "INPUT.EMAIL": "Почта",
-    "INPUT.PASSWORD": "Пароль",
+    "INPUT.EMAIL": "Ваша почта",
+    "INPUT.PASSWORD": "Ваш пароль",
+    "INPUT.NAME": "Ваше имя",
     "INPUT.PHONE": "Номер телефона",
     "BUTTON.CONNECT": "Подключение с",
     "BUTTON.PROCEED": "Продолжить",
+    "BUTTON.UPLOAD": "Загрузить новый",
+    "BUTTON.DELETE": "Удалить",
+    "BUTTOM.SAVE": "Сохранить",
     "CONNECT.INSERT": "ВСТАВЬТЕ DAO NFT.",
     "LOGIN.TITLE": "Войти",
     "LOGIN.DESCRIPTION": "Продолжить с электронной почтой и паролем",
@@ -15,5 +19,10 @@
     "REGISTRATION.INFORMATION": "Заполните личную информацию",
     "HEADER.PROPERTY": "Установить свойство",
     "HEADER.SURVEY": "{{network}} голосование",
-    "SIDEBAR.HELP": "Справочный центр"
+    "SIDEBAR.HELP": "Справочный центр",
+    "PROFILE.TITLE": "Редактирование профиля",
+    "PROFILE.NAME": "Отображаемое имя",
+    "PROFILE.PHONE": "Телефон",
+    "PROFILE.EMAIL": "Почта",
+    "PROFILE.WALLET": "Адрес кошелька"
 }
