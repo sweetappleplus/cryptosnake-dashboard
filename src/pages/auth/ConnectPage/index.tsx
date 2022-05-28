@@ -1,6 +1,6 @@
 import { FC } from 'react'
 import { Box, Grid, makeStyles } from '@material-ui/core'
-import MetaMaskButton from 'components/common/buttons/MetaMaskButton'
+import { MetaMaskButton } from 'components/common'
 import { useTranslation } from 'react-i18next'
 import clsx from 'clsx'
 

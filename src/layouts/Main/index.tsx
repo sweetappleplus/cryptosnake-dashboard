@@ -1,8 +1,6 @@
 import { Grid } from '@material-ui/core'
 import { makeStyles } from '@material-ui/core'
-import Header from 'components/common/header/Header'
-import Main from 'components/common/Main'
-import Sidebar from 'components/common/sidebar/Sidebar'
+import { Header, Main, Sidebar } from 'components/common'
 import { FC, ReactElement } from 'react'
 
 type PropsType = {

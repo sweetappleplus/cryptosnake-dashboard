@@ -1,5 +1,5 @@
 import { Grid, makeStyles } from '@material-ui/core'
-import ReferralLink from 'components/home/referral/ReferralLink'
+import { ReferralLink } from 'components/home'
 import { FC } from 'react'
 import { useTranslation } from 'react-i18next'
 

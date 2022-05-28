@@ -1,11 +1,9 @@
 import { FC } from 'react'
-import CenterLayout from 'components/common/layouts/CenterLayout'
 import { Avatar, Grid, makeStyles } from '@material-ui/core'
 import { ProfileHeader } from 'components/profile'
 import { ReactComponent as CopySVG } from 'assets/icons/copy.svg'
-import Button from 'components/common/buttons/Button'
+import { Button, ProfileInput, CenterLayout } from 'components/common'
 import { useTranslation } from 'react-i18next'
-import ProfileInput from 'components/common/inputs/ProfileInput'
 
 type PropsType = {
     onClose: (isEdit: boolean) => void
