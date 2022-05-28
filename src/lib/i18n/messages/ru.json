@@ -8,6 +8,9 @@
     "BUTTON.UPLOAD": "Загрузить новый",
     "BUTTON.DELETE": "Удалить",
     "BUTTOM.SAVE": "Сохранить",
+    "NETWORK.CRYPTOSNAKE": "Cryptosnake",
+    "NETWORK.DISCORD": "Дискорд",
+    "NETWORK.TELEGRAM": "Телеграм",
     "CONNECT.INSERT": "ВСТАВЬТЕ DAO NFT.",
     "LOGIN.TITLE": "Войти",
     "LOGIN.DESCRIPTION": "Продолжить с электронной почтой и паролем",
@@ -24,5 +27,7 @@
     "PROFILE.NAME": "Отображаемое имя",
     "PROFILE.PHONE": "Телефон",
     "PROFILE.EMAIL": "Почта",
-    "PROFILE.WALLET": "Адрес кошелька"
+    "PROFILE.WALLET": "Адрес кошелька",
+    "REFERRAL.LINKS": "Реферальные ссылки"
+
 }

@@ -1,6 +1,7 @@
 import { Grid, makeStyles } from '@material-ui/core'
 import ReferralLink from 'components/home/referral/Link'
 import { FC } from 'react'
+import { useTranslation } from 'react-i18next'
 
 const useStyles = makeStyles((theme) => ({
     root: {
@@ -13,16 +14,24 @@ const useStyles = makeStyles((theme) => ({
 }))
 
 const ReferralLinks: FC = () => {
+    const { t } = useTranslation()
     const styles = useStyles()
 
     return (
         <Grid container direction="column" className={styles.root}>
             <Grid item className={styles.title}>
-                Referral links
+                {t('REFERRAL.LINKS')}
             </Grid>
-            <ReferralLink main name="Cryptosnake" link="https://cryptosnake" />
-            <ReferralLink name="Discord" link="http://discord" />
-            <ReferralLink name="Telegram" link="https://telegram" />
+            <ReferralLink
+                main
+                name={t('NETWORK.CRYPTOSNAKE')}
+                link="https://cryptosnake"
+            />
+            <ReferralLink name={t('NETWORK.DISCORD')} link="http://discord" />
+            <ReferralLink
+                name={t('NETWORK.TELEGRAM')}
+                link="https://telegram"
+            />
         </Grid>
     )
 }

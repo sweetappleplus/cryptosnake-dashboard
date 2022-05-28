@@ -8,6 +8,9 @@
     "BUTTON.UPLOAD": "Upload new",
     "BUTTON.DELETE": "Delete",
     "BUTTOM.SAVE": "Save",
+    "NETWORK.CRYPTOSNAKE": "Cryptosnake",
+    "NETWORK.DISCORD": "Discord",
+    "NETWORK.TELEGRAM": "Telegram",
     "CONNECT.INSERT": "INSERT DAO NFT.",
     "LOGIN.TITLE": "Sign in",
     "LOGIN.DESCRIPTION": "Continue with email and password",
@@ -24,5 +27,6 @@
     "PROFILE.NAME": "Display name",
     "PROFILE.PHONE": "Phone",
     "PROFILE.EMAIL": "Email",
-    "PROFILE.WALLET": "Wallet addres"
+    "PROFILE.WALLET": "Wallet addres",
+    "REFERRAL.LINKS": "Referral links"
 }
