@@ -6,8 +6,12 @@ const useStyles = makeStyles((theme) => ({
         padding: '40px 0px',
     },
     title: {
-        color: theme.palette.primary.main,
         fontFamily: 'PressStart',
+        backgroundSize: '100%',
+        background: 'linear-gradient(180deg, #2AF532 10.42%, #0483B0 108.33%)',
+        WebkitTextFillColor: 'transparent',
+        WebkitBackgroundClip: 'text',
+
         fontSize: 45,
         [theme.breakpoints.down('lg')]: {
             fontSize: 35,

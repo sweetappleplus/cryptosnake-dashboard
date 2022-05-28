@@ -2,6 +2,7 @@ import { FC } from 'react'
 import { Box, Grid, makeStyles } from '@material-ui/core'
 import MetaMaskButton from 'components/common/buttons/MetaMaskButton'
 import { useTranslation } from 'react-i18next'
+import clsx from 'clsx'
 
 const useStyles = makeStyles((theme) => ({
     root: {
@@ -9,8 +10,6 @@ const useStyles = makeStyles((theme) => ({
         minHeight: '100vh',
     },
     title: {
-        color: theme.palette.primary.main,
-        fontFamily: 'PressStart',
         fontSize: 40,
         [theme.breakpoints.up('sm')]: {
             fontSize: 55,
@@ -19,10 +18,15 @@ const useStyles = makeStyles((theme) => ({
             fontSize: 70,
         },
     },
+    family: {
+        fontFamily: 'PressStart',
+        backgroundSize: '100%',
+        background: 'linear-gradient(180deg, #2AF532 10.42%, #0483B0 108.33%)',
+        WebkitTextFillColor: 'transparent',
+        WebkitBackgroundClip: 'text',
+    },
     text: {
         margin: '50px 0px',
-        color: theme.palette.primary.light,
-        fontFamily: 'PressStart',
         fontSize: 10,
         [theme.breakpoints.up('sm')]: {
             fontSize: 15,
@@ -45,13 +49,15 @@ const ConnectPage: FC = () => {
             justifyContent="center"
             className={styles.root}
         >
-            <Grid item className={styles.title}>
+            <Grid item className={clsx(styles.family, styles.title)}>
                 CRYPTO
             </Grid>
-            <Grid item className={styles.title}>
+            <Grid item className={clsx(styles.family, styles.title)}>
                 SNAKE
             </Grid>
-            <Box className={styles.text}>{t('CONNECT.INSERT')}</Box>
+            <Box className={clsx(styles.family, styles.text)}>
+                {t('CONNECT.INSERT')}
+            </Box>
             <MetaMaskButton />
         </Grid>
     )
