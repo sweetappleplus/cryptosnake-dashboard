@@ -1,6 +1,6 @@
 import { Grid, makeStyles } from '@material-ui/core'
 import ContentLayout from 'components/common/layouts/ContentLayout'
-import ReferralLinks from 'components/home/referral/Links'
+import ReferralLinks from 'components/home/referral/ReferralLinks'
 import { FC } from 'react'
 
 const useStyles = makeStyles((theme) => ({

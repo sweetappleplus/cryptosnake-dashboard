@@ -5,7 +5,7 @@ import { ProfileHeader } from 'components/profile'
 import { ReactComponent as CopySVG } from 'assets/icons/copy.svg'
 import Button from 'components/common/buttons/Button'
 import { useTranslation } from 'react-i18next'
-import ProfileInput from 'components/common/inputs/Profile'
+import ProfileInput from 'components/common/inputs/ProfileInput'
 
 type PropsType = {
     onClose: (isEdit: boolean) => void
