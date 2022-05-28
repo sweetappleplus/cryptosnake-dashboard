@@ -21,7 +21,7 @@ const ReferralLinks: FC = () => {
                 Referral links
             </Grid>
             <ReferralLink main name="Cryptosnake" link="https://cryptosnake" />
-            <ReferralLink name="Discord" link="https://discord" />
+            <ReferralLink name="Discord" link="http://discord" />
             <ReferralLink name="Telegram" link="https://telegram" />
         </Grid>
     )

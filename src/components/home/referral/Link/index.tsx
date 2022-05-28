@@ -17,44 +17,76 @@ const useStyles = makeStyles((theme) => ({
     title: {
         fontSize: 25,
     },
-    link: {
+    box: {
         marginTop: 10,
         borderRadius: 6,
         background: theme.palette.background.paper,
     },
-    box: {
+    mainBox: {
         border: '2px solid',
         borderColor: theme.palette.primary.light,
     },
     name: {
         color: theme.palette.text.secondary,
     },
-    last: {
+    mainName: {
         color: '#FDCD00',
+    },
+    link: {
+        padding: 10,
+    },
+    protocol: {
+        fontSize: 12,
+        color: theme.palette.text.secondary,
+    },
+    addres: {
+        fontSize: 12,
+        color: theme.palette.text.primary,
+    },
+    mainAddres: {
+        color: theme.palette.primary.light,
+    },
+    icon: {
+        display: 'flex',
+        justifyContent: 'center',
+        alignItems: 'center',
     },
 }))
 
 const ReferralLink: FC<PropsType> = ({ name, link, main }) => {
     const styles = useStyles()
+    const source = link.match(/^(https?:\/\/)(.*)/) || link.split(':')
 
     return (
         <Grid container direction="column" className={styles.root}>
-            <Grid item className={styles.name}>
+            <Grid item className={clsx(styles.name, main && styles.mainName)}>
                 {name}
             </Grid>
             <Grid
                 item
                 container
                 direction="row"
-                className={clsx(styles.link, main && styles.box)}
+                alignItems="center"
+                className={clsx(styles.box, main && styles.mainBox)}
             >
-                <Grid item xs={2}>
+                <Grid item xs={2} className={styles.icon}>
                     <LinkSVG />
                 </Grid>
-                <Grid item xs={8}>
-                    {link}
+                <Grid container item direction="row" xs={8}>
+                    <Grid item className={styles.protocol}>
+                        {source[1]}
+                    </Grid>
+                    <Grid
+                        item
+                        className={clsx(
+                            styles.addres,
+                            main && styles.mainAddres
+                        )}
+                    >
+                        {source[2]}
+                    </Grid>
                 </Grid>
-                <Grid item xs={2}>
+                <Grid item xs={2} className={styles.icon}>
                     <CopySVG />
                 </Grid>
             </Grid>
