@@ -1,7 +1,6 @@
 import { FC } from 'react'
 import { Divider, Grid, makeStyles } from '@material-ui/core'
-import Button from 'components/common/buttons/Button'
-import Input from 'components/common/inputs/Input'
+import { Button, Input } from 'components/common'
 import { ReactComponent as LoginSVG } from 'assets/icons/login.svg'
 import { ReactComponent as PasswordSVG } from 'assets/icons/password.svg'
 import { ReactComponent as PhoneSVG } from 'assets/icons/phone.svg'

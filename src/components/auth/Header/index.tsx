@@ -1,7 +1,7 @@
 import { FC } from 'react'
 import { ReactComponent as TokenSVG } from 'assets/icons/SNK.svg'
 import { Box, makeStyles } from '@material-ui/core'
-import Language from 'components/common/Language'
+import { Language } from 'components/common'
 
 const useStyles = makeStyles({
     token: {

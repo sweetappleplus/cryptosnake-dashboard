@@ -1,7 +1,6 @@
 import { FC } from 'react'
 import { Grid, makeStyles } from '@material-ui/core'
-import Survey from 'components/common/header/Survey'
-import Menu from 'components/common/header/Menu'
+import { HeaderSurvey, HeaderMenu } from 'components/common'
 
 const useStyles = makeStyles((theme) => ({
     root: {
@@ -29,10 +28,10 @@ const Header: FC = () => {
             className={styles.root}
         >
             <Grid item className={styles.survey}>
-                <Survey />
+                <HeaderSurvey />
             </Grid>
             <Grid item className={styles.menu}>
-                <Menu />
+                <HeaderMenu />
             </Grid>
         </Grid>
     )

@@ -1,7 +1,6 @@
 import { FC } from 'react'
-import AuthHeader from 'components/auth/Header'
-import CenterLayout from 'components/common/layouts/CenterLayout'
-import LoginForm from 'components/auth/login/LoginForm'
+import { AuthHeader, LoginForm } from 'components/auth'
+import { CenterLayout } from 'components/common'
 import { Box, makeStyles } from '@material-ui/core'
 
 const useStyles = makeStyles((theme) => ({

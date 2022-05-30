@@ -9,7 +9,7 @@ import {
     useMediaQuery,
     useTheme,
 } from '@material-ui/core'
-import Language from 'components/common/Language'
+import { Language } from 'components/common'
 import { ProfileModal } from 'components/profile'
 
 const useStyles = makeStyles({

@@ -1,6 +1,6 @@
 import { Grid, makeStyles } from '@material-ui/core'
 import { FC, ReactElement } from 'react'
-import Breadcrumb from 'components/common/Breadcrumb'
+import { Breadcrumb } from 'components/common'
 
 type PropsType = {
     children: ReactElement
@@ -29,10 +29,8 @@ const Main: FC<PropsType> = ({ children }) => {
             <Grid item className={styles.breadcrumb}>
                 <Breadcrumb />
             </Grid>
-            <Grid item container>
-                <Grid item className={styles.main}>
-                    {children}
-                </Grid>
+            <Grid item className={styles.main}>
+                {children}
             </Grid>
         </Grid>
     )

@@ -1,6 +1,6 @@
 import { FC, ReactElement } from 'react'
 import { Grid, makeStyles } from '@material-ui/core'
-import Input from 'components/common/inputs/Input'
+import { Input } from 'components/common'
 import { ReactComponent as InformationSVG } from 'assets/icons/information.svg'
 
 type PropsType = {
