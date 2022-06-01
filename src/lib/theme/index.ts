@@ -2,6 +2,37 @@ import { createTheme } from '@material-ui/core'
 
 export const theme = createTheme({
     typography: {
+        fontFamily: ['Inter'].join(','),
+        h1: {
+            fontFamily: 'Inter',
+            fontWeight: 600,
+            fontSize: 64,
+            lineHeight: 64,
+        },
+        h2: {
+            fontFamily: 'Inter',
+            fontWeight: 600,
+            fontSize: 40,
+            lineHeight: 40,
+        },
+        h3: {
+            fontFamily: 'Inter',
+            fontWeight: 600,
+            fontSize: 40,
+            lineHeight: 48,
+        },
+        h4: {
+            fontFamily: 'Inter',
+            fontWeight: 700,
+            fontSize: 32,
+            lineHeight: 40,
+        },
+        h5: {
+            fontFamily: 'Inter',
+            fontWeight: 700,
+            fontSize: 24,
+            lineHeight: 32,
+        },
         button: {
             textTransform: 'none',
         },
