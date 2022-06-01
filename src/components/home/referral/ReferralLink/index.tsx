@@ -24,13 +24,13 @@ const useStyles = makeStyles((theme) => ({
     },
     mainBox: {
         border: '2px solid',
-        borderColor: theme.palette.primary.light,
+        borderColor: theme.palette.primary.main,
     },
     name: {
         color: theme.palette.text.secondary,
     },
     mainName: {
-        color: '#FDCD00',
+        color: theme.palette.primary.light,
     },
     link: {
         padding: 10,
@@ -44,7 +44,7 @@ const useStyles = makeStyles((theme) => ({
         color: theme.palette.text.primary,
     },
     mainAddres: {
-        color: theme.palette.primary.light,
+        color: theme.palette.primary.main,
     },
     icon: {
         display: 'flex',

@@ -15,7 +15,7 @@ const useStyles = makeStyles((theme) => ({
         color: theme.palette.text.secondary,
     },
     link: {
-        color: theme.palette.primary.light,
+        color: theme.palette.button.green,
     },
     number: {
         color: theme.palette.text.primary,
@@ -23,7 +23,7 @@ const useStyles = makeStyles((theme) => ({
     },
     snk: {
         margin: '0px 10px',
-        color: '#ffd700',
+        color: theme.palette.primary.light,
         fontSize: 20,
     },
 }))
