@@ -27,6 +27,9 @@ const useStyles = makeStyles((theme) => ({
     expand: {
         color: theme.palette.common.white,
     },
+    default: {
+        color: theme.palette.primary.light,
+    },
 }))
 
 const Property: FC = () => {
@@ -39,6 +42,7 @@ const Property: FC = () => {
         menuOpened: false,
         anchor: null,
     })
+    const [active, setActive] = useState('')
 
     const handleOpen = (event: React.MouseEvent<HTMLDivElement>) => {
         setState({ menuOpened: true, anchor: event.currentTarget })
@@ -48,9 +52,8 @@ const Property: FC = () => {
         setState({ menuOpened: false })
     }
 
-    const handleClick = (language: string) => {
-        i18n.changeLanguage(language)
-        setState({ menuOpened: false })
+    const handleClick = (property: string) => {
+        setActive(property)
     }
 
     return (
@@ -93,19 +96,25 @@ const Property: FC = () => {
                             'Youtube (default)',
                             'Youtube (backup)',
                             'Telegram + Instagram',
-                        ].map((item) => (
+                        ].map((property) => (
                             <MenuItem
-                                key={item}
-                                className={classes.text}
-                                onClick={() => handleClick(item)}
+                                key={property}
+                                className={
+                                    ('Default' === property &&
+                                        classes.default) ||
+                                    active === property
+                                        ? classes.active
+                                        : classes.text
+                                }
+                                onClick={() => handleClick(property)}
                             >
-                                {item}
+                                {property}
                             </MenuItem>
                         ))}
                     </Grid>
                     <Grid item xs={6}>
                         <Box>Property name</Box>
-                        <Box>Youtube backup</Box>
+                        <Box>{active}</Box>
                         <Box>Property description</Box>
                         <Box>White a short description</Box>
                         <Grid
