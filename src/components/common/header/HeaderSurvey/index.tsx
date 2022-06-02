@@ -1,7 +1,7 @@
 import { FC } from 'react'
 import { Box, makeStyles } from '@material-ui/core'
 import { useTranslation } from 'react-i18next'
-import Property from 'components/property'
+import Property from 'components/property/Property'
 
 const useStyles = makeStyles((theme) => ({
     title: {
