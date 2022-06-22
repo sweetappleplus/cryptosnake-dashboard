@@ -28,5 +28,10 @@
     "PROFILE.PHONE": "Phone",
     "PROFILE.EMAIL": "Email",
     "PROFILE.WALLET": "Wallet addres",
-    "REFERRAL.LINKS": "Referral links"
+    "REFERRAL.LINKS": "Referral links",
+    "PROPERTY.ADD": "Add new property",
+    "PROPERTY.SET": "Delete property",
+    "PROPERTY.DELETE": "Set property",
+    "PROPERTY.NAME": "Property name",
+    "PROPERTY.DESCRIPTION": "Property description"
 }
