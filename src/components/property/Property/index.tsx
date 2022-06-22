@@ -21,7 +21,7 @@ const useStyles = makeStyles((theme) => ({
         },
     },
     title: {
-        color: theme.palette.text.secondary,
+        color: theme.palette.text.primary,
         padding: '0px 4px',
     },
     active: {
@@ -49,16 +49,6 @@ const useStyles = makeStyles((theme) => ({
     edit: {
         padding: 15,
         background: theme.palette.background.default,
-    },
-    name: {
-        color: theme.palette.text.hint,
-    },
-    item: {
-        borderRadius: 6,
-        background: theme.palette.secondary.main,
-    },
-    itemName: {
-        padding: 10,
     },
 }))
 
@@ -94,7 +84,7 @@ const Property: FC = () => {
                 alignItems="center"
                 onClick={handleOpen}
             >
-                <Box>Default</Box>
+                <Box className={styles.title}>Default</Box>
                 {menuOpened ? (
                     <ExpandLess className={styles.expand} />
                 ) : (

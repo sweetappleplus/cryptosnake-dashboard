@@ -11,7 +11,7 @@ const useStyles = makeStyles((theme) => ({
         color: theme.palette.text.hint,
     },
     property: {
-        marginTop: 15,
+        marginTop: 12,
         borderRadius: 6,
         background: theme.palette.secondary.main,
     },
