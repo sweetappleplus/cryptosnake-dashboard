@@ -5,6 +5,7 @@ const useStyles = makeStyles((theme) => ({
     root: {
         background: theme.palette.background.paper,
         color: theme.palette.text.primary,
+        height: '100%',
     },
 }))
 
