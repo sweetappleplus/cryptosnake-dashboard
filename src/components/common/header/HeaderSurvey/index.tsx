@@ -29,7 +29,6 @@ const Survey: FC = () => {
             <Box className={styles.title}>{t('HEADER.PROPERTY')}</Box>
             <Box className={styles.text}>
                 <Property />
-                {/* {t('HEADER.SURVEY', { network: 'Telegram' })} */}
             </Box>
         </Box>
     )
