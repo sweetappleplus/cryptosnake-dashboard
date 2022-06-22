@@ -5,6 +5,7 @@ import { ExpandLess, ExpandMore, Add } from '@material-ui/icons'
 import PropertyName from 'components/property/PropertyName'
 import PropertyDescription from 'components/property/PropertyDescription'
 import { useTranslation } from 'react-i18next'
+import clsx from 'clsx'
 
 const useStyles = makeStyles((theme) => ({
     root: {
@@ -139,13 +140,12 @@ const Properties: FC = () => {
                             ].map((property) => (
                                 <MenuItem
                                     key={property}
-                                    className={
-                                        ('Default' === property &&
-                                            styles.default) ||
-                                        (active === property
-                                            ? styles.active
-                                            : styles.text)
-                                    }
+                                    className={clsx({
+                                        [styles.default]:
+                                            'Default' === property,
+                                        [styles.active]: active === property,
+                                        [styles.text]: property !== active,
+                                    })}
                                     onClick={() => handleClick(property)}
                                 >
                                     {property}
