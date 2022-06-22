@@ -33,5 +33,10 @@
     "PROPERTY.SET": "Delete property",
     "PROPERTY.DELETE": "Set property",
     "PROPERTY.NAME": "Property name",
-    "PROPERTY.DESCRIPTION": "Property description"
+    "PROPERTY.DESCRIPTION": "Property description",
+    "SIDEBAR.HOME": "Home",
+    "SIDEBAR.STATISTICS": "Referral statistics",
+    "SIDEBAR.WALLET": "Wallet",
+    "SIDEBAR.TASKS": "Tasks",
+    "SIDEBAR.DAO": "DAO"
 }
