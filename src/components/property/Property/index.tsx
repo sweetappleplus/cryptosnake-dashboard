@@ -50,6 +50,17 @@ const useStyles = makeStyles((theme) => ({
         padding: 15,
         background: theme.palette.background.default,
     },
+    set: {
+        marginTop: 10,
+        fontSize: 12,
+        color: '#FF6A55',
+    },
+    delete: {
+        background: '#08A848',
+        marginTop: 10,
+        text: theme.palette.text.primary,
+        fontSize: 12,
+    },
 }))
 
 const Property: FC = () => {
@@ -147,8 +158,19 @@ const Property: FC = () => {
                             direction="row"
                             justifyContent="space-between"
                         >
-                            <Grid item>Delete property</Grid>
-                            <Grid item>Set property</Grid>
+                            <Grid item xs={7}>
+                                <Button variant="text" className={styles.set}>
+                                    Delete property
+                                </Button>
+                            </Grid>
+                            <Grid item xs={5}>
+                                <Button
+                                    variant="text"
+                                    className={styles.delete}
+                                >
+                                    Set property
+                                </Button>
+                            </Grid>
                         </Grid>
                     </Grid>
                 </Grid>
