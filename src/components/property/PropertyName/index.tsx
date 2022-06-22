@@ -1,6 +1,7 @@
 import React, { FC } from 'react'
 import { Box } from '@material-ui/core'
 import { makeStyles } from '@material-ui/core/styles'
+import { useTranslation } from 'react-i18next'
 
 type PropsType = {
     active: string
@@ -21,11 +22,12 @@ const useStyles = makeStyles((theme) => ({
 }))
 
 const PropertyName: FC<PropsType> = ({ active }) => {
+    const { t } = useTranslation()
     const styles = useStyles()
 
     return (
         <>
-            <Box className={styles.name}>Property name</Box>
+            <Box className={styles.name}>{t('PROPERTY.NAME')}</Box>
             <Box className={styles.property}>
                 <Box className={styles.text}>{active}</Box>
             </Box>

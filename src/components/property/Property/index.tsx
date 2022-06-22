@@ -4,6 +4,7 @@ import { makeStyles } from '@material-ui/core/styles'
 import { ExpandLess, ExpandMore, Add } from '@material-ui/icons'
 import PropertyName from 'components/property/PropertyName'
 import PropertyDescription from 'components/property/PropertyDescription'
+import { useTranslation } from 'react-i18next'
 
 const useStyles = makeStyles((theme) => ({
     root: {
@@ -64,6 +65,8 @@ const useStyles = makeStyles((theme) => ({
 }))
 
 const Property: FC = () => {
+    const { t } = useTranslation()
+
     const styles = useStyles()
     const [{ menuOpened, anchor }, setState] = useState<{
         menuOpened: boolean
@@ -123,7 +126,7 @@ const Property: FC = () => {
                             variant="text"
                             className={styles.button}
                         >
-                            Add new property
+                            {t('PROPERTY.ADD')}
                         </Button>
                         <Grid item className={styles.property}>
                             {[
@@ -160,7 +163,7 @@ const Property: FC = () => {
                         >
                             <Grid item xs={7}>
                                 <Button variant="text" className={styles.set}>
-                                    Delete property
+                                    {t('PROPERTY.DELETE')}
                                 </Button>
                             </Grid>
                             <Grid item xs={5}>
@@ -168,7 +171,7 @@ const Property: FC = () => {
                                     variant="text"
                                     className={styles.delete}
                                 >
-                                    Set property
+                                    {t('PROPERTY.SET')}
                                 </Button>
                             </Grid>
                         </Grid>
