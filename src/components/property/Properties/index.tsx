@@ -64,7 +64,7 @@ const useStyles = makeStyles((theme) => ({
     },
 }))
 
-const Property: FC = () => {
+const Properties: FC = () => {
     const { t } = useTranslation()
 
     const styles = useStyles()
@@ -182,4 +182,4 @@ const Property: FC = () => {
     )
 }
 
-export default Property
+export default Properties
