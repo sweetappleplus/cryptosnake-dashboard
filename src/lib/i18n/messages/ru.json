@@ -28,6 +28,15 @@
     "PROFILE.PHONE": "Телефон",
     "PROFILE.EMAIL": "Почта",
     "PROFILE.WALLET": "Адрес кошелька",
-    "REFERRAL.LINKS": "Реферальные ссылки"
-
+    "REFERRAL.LINKS": "Реферальные ссылки",
+    "PROPERTY.ADD": "Добавить новое свойство",
+    "PROPERTY.SET": "Удалить свойство",
+    "PROPERTY.DELETE": "Установить свойство",
+    "PROPERTY.NAME": "Имя свойства",
+    "PROPERTY.DESCRIPTION": "Описание свойства",
+    "SIDEBAR.HOME": "Основная",
+    "SIDEBAR.STATISTICS": "Реферальная статистика",
+    "SIDEBAR.WALLET": "Кошелек",
+    "SIDEBAR.TASKS": "Задачи",
+    "SIDEBAR.DAO": "DAO"
 }

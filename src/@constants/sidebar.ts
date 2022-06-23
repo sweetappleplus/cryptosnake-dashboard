@@ -11,9 +11,9 @@ export type SidebarMenuType = {
 }
 
 export const sidebarMenu: SidebarMenuType[] = [
-    { text: 'Home', Icon: HomeSVG },
-    { text: 'Referral statistics', Icon: StatisticsSVG },
-    { text: 'Wallet', Icon: WalletSVG },
-    { text: 'Tasks', Icon: TasksSVG },
-    { text: 'DAO', Icon: DaoSVG },
+    { text: 'SIDEBAR.HOME', Icon: HomeSVG },
+    { text: 'SIDEBAR.STATISTICS', Icon: StatisticsSVG },
+    { text: 'SIDEBAR.WALLET', Icon: WalletSVG },
+    { text: 'SIDEBAR.TASKS', Icon: TasksSVG },
+    { text: 'SIDEBAR.DAO', Icon: DaoSVG },
 ]

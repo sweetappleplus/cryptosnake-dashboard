@@ -10,6 +10,7 @@ import {
     useTheme,
 } from '@material-ui/core'
 import { SidebarMenuType } from '@constants/sidebar'
+import { useTranslation } from 'react-i18next'
 
 type PropsType = {
     data: SidebarMenuType[]
@@ -29,6 +30,7 @@ const List: FC<PropsType> = ({ data }) => {
     const theme = useTheme()
     const query = useMediaQuery(theme.breakpoints.up('sm'))
     const classes = useStyles()
+    const { t } = useTranslation()
 
     return (
         <Box className={classes.root}>
@@ -41,7 +43,7 @@ const List: FC<PropsType> = ({ data }) => {
                             </ListItemIcon>
                             {query && (
                                 <ListItemText
-                                    primary={text}
+                                    primary={t(text)}
                                     className={classes.item}
                                 />
                             )}
