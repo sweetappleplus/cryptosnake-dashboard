@@ -1,4 +1,4 @@
-import React, { FC } from 'react'
+import { FC } from 'react'
 import { Box, makeStyles } from '@material-ui/core'
 import { useTranslation } from 'react-i18next'
 import Properties from 'components/property/Properties'
@@ -34,9 +34,6 @@ const Survey: FC = () => {
             </Box>
             <Box className={styles.text}>
                 <Properties />
-                <Typography variant={'base1_bold'}>
-                    {t('HEADER.SURVEY', { network: 'Telegram' })}
-                </Typography>
             </Box>
         </Box>
     )
