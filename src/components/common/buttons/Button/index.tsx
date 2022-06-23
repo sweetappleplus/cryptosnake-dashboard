@@ -1,10 +1,10 @@
 import { Button as MaterialButton, makeStyles } from '@material-ui/core'
 import clsx from 'clsx'
-import { FC } from 'react'
+import { FC, ReactNode } from 'react'
 
 type PropsType = {
     buttonClass?: string
-    text: string
+    text: ReactNode
 }
 
 const useStyles = makeStyles((theme) => ({

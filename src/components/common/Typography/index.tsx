@@ -56,7 +56,7 @@ const useStyles = makeStyles(
             fontFamily: 'Inter',
             fontWeight: 700,
             fontSize: 12,
-            lineHeight: 16,
+            lineHeight: '16px',
         },
         caption2_medium: {
             fontFamily: 'Inter',
@@ -122,7 +122,7 @@ interface Props extends Omit<TypographyProps, 'variant'> {
 const Typography = ({ variant, className, ...props }: Props) => {
     const classes = useStyles()
     const isCustom = Object.keys(classes).indexOf(variant) > -1
-    console.log(isCustom)
+
     return (
         <MuiTypography
             component="span"

@@ -5,6 +5,7 @@ import { ReactComponent as LanguageSVG } from 'assets/icons/language.svg'
 import { useTranslation } from 'react-i18next'
 import { languages } from '@constants'
 import { ExpandLess, ExpandMore } from '@material-ui/icons'
+import Typography from 'components/common/Typography'
 
 const useStyles = makeStyles((theme) => ({
     root: {
@@ -66,7 +67,9 @@ const Language: FC = () => {
             >
                 <LanguageSVG />
                 <Box className={classes.title}>
-                    {i18n.language.toUpperCase()}
+                    <Typography variant={'base1_semibold'}>
+                        {i18n.language.toUpperCase()}
+                    </Typography>
                 </Box>
                 {menuOpened ? (
                     <ExpandLess className={classes.expand} />
@@ -96,7 +99,9 @@ const Language: FC = () => {
                         }
                         onClick={() => handleClick(name)}
                     >
-                        {value}
+                        <Typography variant={'base1_semibold'}>
+                            {value}
+                        </Typography>
                     </MenuItem>
                 ))}
             </Menu>

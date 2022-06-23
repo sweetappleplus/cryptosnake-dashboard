@@ -2,6 +2,7 @@ import { Grid, makeStyles } from '@material-ui/core'
 import { ReferralLink } from 'components/home'
 import { FC } from 'react'
 import { useTranslation } from 'react-i18next'
+import Typography from 'components/common/Typography'
 
 const useStyles = makeStyles((theme) => ({
     root: {
@@ -20,7 +21,7 @@ const ReferralLinks: FC = () => {
     return (
         <Grid container direction="column" className={styles.root}>
             <Grid item className={styles.title}>
-                {t('REFERRAL.LINKS')}
+                <Typography variant={'h5'}> {t('REFERRAL.LINKS')}</Typography>
             </Grid>
             <ReferralLink
                 main

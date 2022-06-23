@@ -1,6 +1,7 @@
 import { Grid, makeStyles } from '@material-ui/core'
 import { FC } from 'react'
 import { useTranslation } from 'react-i18next'
+import Typography from 'components/common/Typography'
 
 const useStyles = makeStyles((theme) => ({
     root: {
@@ -8,7 +9,6 @@ const useStyles = makeStyles((theme) => ({
     },
     text: {
         color: theme.palette.text.primary,
-        marginBottom: 25,
     },
     description: {
         margin: '20px 0px',
@@ -22,7 +22,7 @@ const useStyles = makeStyles((theme) => ({
         fontSize: 40,
     },
     snk: {
-        margin: '0px 10px',
+        margin: '0px 5px 0 10px',
         color: theme.palette.primary.light,
         fontSize: 20,
     },
@@ -36,25 +36,33 @@ const RegistrationSidebar: FC = () => {
     return (
         <Grid container className={styles.root}>
             <Grid item className={styles.text}>
-                {t('REGISTRATION.DESCRIPTION.EARN')}
+                <Typography variant={'body2_semibold'}>
+                    {t('REGISTRATION.DESCRIPTION.EARN')}
+                </Typography>
             </Grid>
-            <Grid container direction="row">
+            <Grid container direction="row" alignItems={'flex-end'}>
                 <Grid item className={styles.number}>
-                    328
+                    <Typography variant={'h2'}> 328</Typography>
                 </Grid>
                 <Grid item className={styles.snk}>
-                    SNK
+                    <Typography variant={'h5'}> SNK</Typography>
                 </Grid>
                 <Grid item className={styles.text}>
-                    / {t('REGISTRATION.DESCRIPTION.DAY')}
+                    <Typography variant={'body1_semibold'}>
+                        / {t('REGISTRATION.DESCRIPTION.DAY')}
+                    </Typography>
                 </Grid>
             </Grid>
             <Grid item className={styles.description}>
-                Lorem ipsum dolor sit amet, dipiscing elit. Eget orci, pulvinar
-                lacus faucibus sed nulla lorem
+                <Typography variant={'base2'}>
+                    Lorem ipsum dolor sit amet, dipiscing elit. Eget orci,
+                    pulvinar lacus faucibus sed nulla lorem
+                </Typography>
             </Grid>
             <Grid item className={styles.link}>
-                {t('REGISTRATION.DESCRIPTION.LEARN')}
+                <Typography variant={'caption1'}>
+                    {t('REGISTRATION.DESCRIPTION.LEARN')}{' '}
+                </Typography>
             </Grid>
         </Grid>
     )
