@@ -4,7 +4,7 @@ import { useLocation } from 'react-router-dom'
 
 const useStyles = makeStyles((theme) => ({
     root: {
-        color: theme.palette.primary.light,
+        color: theme.palette.primary.main,
         fontSize: 8,
         [theme.breakpoints.up('sm')]: {
             fontSize: 15,

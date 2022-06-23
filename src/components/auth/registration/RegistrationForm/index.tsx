@@ -5,6 +5,7 @@ import { ReactComponent as LoginSVG } from 'assets/icons/login.svg'
 import { ReactComponent as PasswordSVG } from 'assets/icons/password.svg'
 import { ReactComponent as PhoneSVG } from 'assets/icons/phone.svg'
 import { useTranslation } from 'react-i18next'
+import Typography from 'components/common/Typography'
 
 const useStyles = makeStyles((theme) => ({
     form: {
@@ -32,7 +33,7 @@ const useStyles = makeStyles((theme) => ({
     text: {
         color: theme.palette.text.primary,
         width: '100%',
-        marginBottom: 20,
+        marginBottom: 14,
     },
     description: {
         color: theme.palette.text.secondary,
@@ -48,14 +49,20 @@ const RegistrationForm: FC = () => {
     return (
         <Grid container className={styles.form}>
             <Grid item className={styles.title}>
-                {t('REGISTRATION.TITLE')}
+                <Typography variant={'h2'}>
+                    {t('REGISTRATION.TITLE')}
+                </Typography>
             </Grid>
             <Divider className={styles.divider} orientation="horizontal" />
             <Grid item className={styles.text}>
-                {t('REGISTRATION.INFORMATION')}
+                <Typography variant={'body1_semibold'}>
+                    {t('REGISTRATION.INFORMATION')}
+                </Typography>
             </Grid>
             <Grid item className={styles.description}>
-                {t('REGISTRATION.DESCRIPTION.DATA')}
+                <Typography variant={'body2_semibold'}>
+                    {t('REGISTRATION.DESCRIPTION.DATA')}
+                </Typography>
             </Grid>
             <Grid item className={styles.input}>
                 <Input
@@ -75,7 +82,13 @@ const RegistrationForm: FC = () => {
                     placeholder={t('INPUT.PHONE')}
                 />
             </Grid>
-            <Button text={t('BUTTON.PROCEED')} />
+            <Button
+                text={
+                    <Typography variant={'button1'}>
+                        {t('BUTTON.PROCEED')}
+                    </Typography>
+                }
+            />
         </Grid>
     )
 }

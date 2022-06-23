@@ -3,6 +3,7 @@ import { FC } from 'react'
 import { ReactComponent as CopySVG } from 'assets/icons/copy.svg'
 import { ReactComponent as LinkSVG } from 'assets/icons/link.svg'
 import clsx from 'clsx'
+import Typography from 'components/common/Typography'
 
 type PropsType = {
     main?: boolean
@@ -24,13 +25,13 @@ const useStyles = makeStyles((theme) => ({
     },
     mainBox: {
         border: '2px solid',
-        borderColor: theme.palette.primary.light,
+        borderColor: theme.palette.primary.main,
     },
     name: {
         color: theme.palette.text.secondary,
     },
     mainName: {
-        color: '#FDCD00',
+        color: theme.palette.primary.light,
     },
     link: {
         padding: 10,
@@ -44,7 +45,7 @@ const useStyles = makeStyles((theme) => ({
         color: theme.palette.text.primary,
     },
     mainAddres: {
-        color: theme.palette.primary.light,
+        color: theme.palette.primary.main,
     },
     icon: {
         display: 'flex',
@@ -60,7 +61,7 @@ const ReferralLink: FC<PropsType> = ({ name, link, main }) => {
     return (
         <Grid container direction="column" className={styles.root}>
             <Grid item className={clsx(styles.name, main && styles.mainName)}>
-                {name}
+                <Typography variant={'caption1'}> {name}</Typography>
             </Grid>
             <Grid
                 item
@@ -74,7 +75,9 @@ const ReferralLink: FC<PropsType> = ({ name, link, main }) => {
                 </Grid>
                 <Grid container item direction="row" xs={8}>
                     <Grid item className={styles.protocol}>
-                        {source[1]}
+                        <Typography variant={'base1_semibold'}>
+                            {source[1]}
+                        </Typography>
                     </Grid>
                     <Grid
                         item
@@ -83,7 +86,9 @@ const ReferralLink: FC<PropsType> = ({ name, link, main }) => {
                             main && styles.mainAddres
                         )}
                     >
-                        {source[2]}
+                        <Typography variant={'base1_semibold'}>
+                            {source[2]}
+                        </Typography>
                     </Grid>
                 </Grid>
                 <Grid item xs={2} className={styles.icon}>

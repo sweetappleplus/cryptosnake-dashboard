@@ -1,8 +1,9 @@
-import { FC } from 'react'
+import React, { FC } from 'react'
 import { Box, Grid, makeStyles } from '@material-ui/core'
 import { MetaMaskButton } from 'components/common'
 import { useTranslation } from 'react-i18next'
 import clsx from 'clsx'
+import Typography from 'components/common/Typography'
 
 const useStyles = makeStyles((theme) => ({
     root: {
@@ -56,7 +57,9 @@ const ConnectPage: FC = () => {
                 SNAKE
             </Grid>
             <Box className={clsx(styles.family, styles.text)}>
-                {t('CONNECT.INSERT')}
+                <Typography variant={'button1'}>
+                    {t('CONNECT.INSERT')}
+                </Typography>
             </Box>
             <MetaMaskButton />
         </Grid>

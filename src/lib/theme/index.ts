@@ -2,6 +2,37 @@ import { createTheme } from '@material-ui/core'
 
 export const theme = createTheme({
     typography: {
+        fontFamily: ['Inter', 'PressStart'].join(','),
+        h1: {
+            fontFamily: 'Inter',
+            fontWeight: 600,
+            fontSize: 64,
+            lineHeight: '64px',
+        },
+        h2: {
+            fontFamily: 'Inter',
+            fontWeight: 600,
+            fontSize: 40,
+            lineHeight: '40px',
+        },
+        h3: {
+            fontFamily: 'Inter',
+            fontWeight: 600,
+            fontSize: 40,
+            lineHeight: '48px',
+        },
+        h4: {
+            fontFamily: 'Inter',
+            fontWeight: 700,
+            fontSize: 32,
+            lineHeight: '40px',
+        },
+        h5: {
+            fontFamily: 'Inter',
+            fontWeight: 700,
+            fontSize: 24,
+            lineHeight: '32px',
+        },
         button: {
             textTransform: 'none',
         },
@@ -33,12 +64,35 @@ export const theme = createTheme({
             paper: '#000000',
         },
         primary: {
-            light: '#36D96F',
-            main: '#7fff00',
-            dark: '#08A848',
+            light: '#FDCD00',
+            main: '#08A848',
         },
-        secondary: {
-            main: '#1E272F',
+        button: {
+            green: '#038B3E',
+            red: '#B51C1C',
+        },
+        warning: {
+            light: '#7FF589',
+            main: '#FF6A55',
+        },
+        chart: {
+            pink: '#EF466F',
+            yellow: '#F2CF66',
+            green: '#36D96F',
+            blue: '#49D3F2',
+            violet: '#9757D7',
+            red: '#FF6838',
+        },
+        snakes: {
+            lilac: '#AF91FF',
+            pink: '#FF8BE6',
+            blue: '#91DEFF',
+            yellow: '#FFD37E',
+            turquoise: '#7CF3C2',
+            violet: '#91A9FF',
+            orange: '#FFAD7E',
+            green: '#ADFF91',
+            red: '#F37C7C',
         },
     },
 })

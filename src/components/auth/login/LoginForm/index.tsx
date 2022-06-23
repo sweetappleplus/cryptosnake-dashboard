@@ -1,9 +1,11 @@
-import { FC } from 'react'
+import React, { FC } from 'react'
 import { Divider, Grid, makeStyles } from '@material-ui/core'
 import { Button, Input } from 'components/common'
 import { ReactComponent as LoginSVG } from 'assets/icons/login.svg'
 import { ReactComponent as PasswordSVG } from 'assets/icons/password.svg'
 import { useTranslation } from 'react-i18next'
+
+import Typography from 'components/common/Typography'
 
 const useStyles = makeStyles((theme) => ({
     form: {
@@ -20,7 +22,7 @@ const useStyles = makeStyles((theme) => ({
         },
     },
     divider: {
-        margin: '30px 0px',
+        margin: '24px 0px',
         width: '100%',
     },
     input: {
@@ -41,11 +43,13 @@ const LoginForm: FC = () => {
     return (
         <Grid container className={styles.form}>
             <Grid item className={styles.title}>
-                {t('LOGIN.TITLE')}
+                <Typography variant={'h2'}>{t('LOGIN.TITLE')}</Typography>
             </Grid>
             <Divider className={styles.divider} orientation="horizontal" />
             <Grid item className={styles.text}>
-                {t('LOGIN.DESCRIPTION')}
+                <Typography variant={'base1_semibold'}>
+                    {t('LOGIN.DESCRIPTION')}
+                </Typography>
             </Grid>
             <Grid item className={styles.input}>
                 <Input
@@ -59,7 +63,13 @@ const LoginForm: FC = () => {
                     placeholder={t('INPUT.PASSWORD')}
                 />
             </Grid>
-            <Button text={t('BUTTON.PROCEED')} />
+            <Button
+                text={
+                    <Typography variant={'base1_semibold'}>
+                        {t('BUTTON.PROCEED')}
+                    </Typography>
+                }
+            />
         </Grid>
     )
 }
