@@ -67,6 +67,17 @@ export const theme = createTheme({
             light: '#FDCD00',
             main: '#08A848',
         },
+        neutral: {
+            neutral_0: '#FFFFFF',
+            neutral_1: '#FCFCFC',
+            neutral_2: '#F4F4F4',
+            neutral_3: '#D3D3D3',
+            neutral_4: '#6F767E',
+            neutral_5: '#33383F',
+            neutral_6: '#1E272F',
+            neutral_7: '#0F151A',
+            neutral_8: '#080D12',
+        },
         button: {
             green: '#038B3E',
             red: '#B51C1C',

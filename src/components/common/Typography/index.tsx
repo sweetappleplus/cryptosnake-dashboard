@@ -4,6 +4,20 @@ import { makeStyles } from '@material-ui/styles'
 
 const useStyles = makeStyles(
     () => ({
+        title1_bold: {
+            fontFamily: 'Inter',
+            fontWeight: 700,
+            fontSize: '20px',
+            lineHeight: '32px',
+        },
+
+        title1_medium: {
+            fontFamily: 'Inter',
+            fontWeight: 500,
+            fontSize: '20px',
+            lineHeight: '32px',
+        },
+
         base1_semibold: {
             fontFamily: 'Inter',
             fontWeight: 600,
@@ -86,6 +100,8 @@ const useStyles = makeStyles(
     { name: 'generateOtpPopup' }
 )
 type CustomVariant =
+    | 'title1_bold'
+    | 'title1_medium'
     | 'base1_semibold'
     | 'base1_bold'
     | 'base2'
