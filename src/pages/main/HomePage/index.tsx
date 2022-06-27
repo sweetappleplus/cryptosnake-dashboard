@@ -13,17 +13,7 @@ const useStyles = makeStyles((theme) => ({
 
 const HomePage: FC = () => {
     const styles = useStyles()
-    const theme = useTheme()
 
-    const mokPieChartData = [
-        {
-            value: 3.15,
-            color: theme.palette.chart.blue,
-            period: 'Mar 1 - Apr 3',
-            legendTitle: 'Eggs minted',
-        },
-        { value: 20, color: theme.palette.chart.pink },
-    ]
     return (
         <Grid className={styles.root} container direction="column">
             <Grid item container direction="row" spacing={1}>
