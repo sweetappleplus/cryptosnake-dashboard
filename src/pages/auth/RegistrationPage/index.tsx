@@ -28,7 +28,7 @@ const useStyles = makeStyles((theme) => ({
 const RegistrationPage: FC = () => {
     const styles = useStyles()
     const theme = useTheme()
-    const query = useMediaQuery(theme.breakpoints.up('sm'))
+    const query = useMediaQuery(theme.breakpoints.up('md'))
 
     return (
         <Box className={styles.root}>

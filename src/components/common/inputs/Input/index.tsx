@@ -1,48 +1,67 @@
-import { InputBase, makeStyles, Paper } from '@material-ui/core'
+import { Box, InputBase, makeStyles } from '@material-ui/core'
 import clsx from 'clsx'
-import { FC, ReactElement } from 'react'
+import React from 'react'
+import Typography from 'components/common/Typography'
 
 type PropsType = {
-    startAdornment?: ReactElement
-    endAdornment?: ReactElement
-    placeholder: string
+    startAdornment?: React.ReactNode
+    endAdornment?: React.ReactNode
+    placeholder?: string
     inputClass?: string
     disabled?: boolean
+    isRequired?: boolean
+    error?: boolean
+    errorMessage?: string
 }
 
 const useStyles = makeStyles((theme) => ({
-    paper: {
-        display: 'flex',
-        alignItems: 'center',
-        width: '100%',
-        background: theme.palette.background.paper,
+    root: {
+        height: 70,
     },
+
     input: {
         color: theme.palette.text.primary,
         width: '100%',
+        background: '#080D12',
+        borderRadius: 7,
+    },
+
+    startAdornment: {
+        '& svg': {
+            margin: 12,
+        },
+    },
+
+    message: {
+        padding: '10px 20px 0 20px',
     },
 }))
 
-const Input: FC<PropsType> = ({
-    startAdornment,
-    placeholder,
-    inputClass,
-    endAdornment,
-    disabled,
-}) => {
-    const styles = useStyles()
+const Input = React.forwardRef<HTMLInputElement, PropsType>(
+    ({ inputClass, isRequired, errorMessage, error, ...others }, ref) => {
+        const styles = useStyles()
 
-    return (
-        <Paper component="form" className={styles.paper}>
-            <InputBase
-                disabled={disabled}
-                className={clsx(inputClass, styles.input)}
-                placeholder={placeholder}
-                startAdornment={startAdornment}
-                endAdornment={endAdornment}
-            />
-        </Paper>
-    )
-}
+        return (
+            <Box className={styles.root}>
+                <InputBase
+                    {...others}
+                    className={clsx(inputClass, styles.input)}
+                    classes={{ adornedStart: styles.startAdornment }}
+                    required={isRequired}
+                    inputRef={ref}
+                />
+                {error && (
+                    <Typography
+                        variant={'caption2_medium'}
+                        color={'error'}
+                        className={styles.message}
+                    >
+                        {errorMessage}
+                    </Typography>
+                )}
+            </Box>
+        )
+    }
+)
 
 export default Input

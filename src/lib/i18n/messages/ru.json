@@ -3,6 +3,7 @@
     "INPUT.PASSWORD": "Ваш пароль",
     "INPUT.NAME": "Ваше имя",
     "INPUT.PHONE": "Номер телефона",
+    "INPUT.FULLNAME": "Ваше имя",
     "BUTTON.CONNECT": "Подключение с",
     "BUTTON.PROCEED": "Продолжить",
     "BUTTON.UPLOAD": "Загрузить новый",
@@ -38,5 +39,9 @@
     "SIDEBAR.STATISTICS": "Реферальная статистика",
     "SIDEBAR.WALLET": "Кошелек",
     "SIDEBAR.TASKS": "Задачи",
-    "SIDEBAR.DAO": "DAO"
+    "SIDEBAR.DAO": "DAO",
+    "ERROR.ISREQUIRED": "Данное поле обязательное для  заполнения",
+    "ERROR.PHONE_NUMBER_IS_INVALID": "Введенный номер невалидный",
+    "ERROR.MIN_COUNT": "Минимальное количество знаков {{minValue}}",
+    "ERROR.MAX_COUNT": "Максимальное количество знаков {{maxValue}}"
 }

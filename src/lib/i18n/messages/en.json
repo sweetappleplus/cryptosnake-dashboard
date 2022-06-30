@@ -3,6 +3,7 @@
     "INPUT.PASSWORD": "Your password",
     "INPUT.NAME": "Your name",
     "INPUT.PHONE": "Phone number",
+    "INPUT.FULLNAME": "Your full name",
     "BUTTON.CONNECT": "Connect with",
     "BUTTON.PROCEED": "Proceed",
     "BUTTON.UPLOAD": "Upload new",
@@ -38,5 +39,9 @@
     "SIDEBAR.STATISTICS": "Referral statistics",
     "SIDEBAR.WALLET": "Wallet",
     "SIDEBAR.TASKS": "Tasks",
-    "SIDEBAR.DAO": "DAO"
+    "SIDEBAR.DAO": "DAO",
+    "ERROR.ISREQUIRED": "Field is required",
+    "ERROR.PHONE_NUMBER_IS_INVALID": "Phone number is not valid",
+    "ERROR.MIN_COUNT": "Minimum number of characters {{minValue}}",
+    "ERROR.MAX_COUNT": "Maximum number of characters {{maxValue}}"
 }
