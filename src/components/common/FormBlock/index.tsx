@@ -45,7 +45,7 @@ type ButtonsType = {
 
 type FormPropsType<T> = {
     formId: string
-    onSubmit: (data: any) => void
+    onSubmit: (data: {}) => void
     initialValues?: InitialValuesType | {}
     inputsData: T[]
     withoutButton?: boolean
@@ -63,6 +63,7 @@ const FormBlock: FC<FormPropsType<InputsDataType>> = memo((props) => {
         withoutButton = false,
         buttonProps,
         className = '',
+        loading = false,
     } = props
     const {
         t,
@@ -132,6 +133,7 @@ const FormBlock: FC<FormPropsType<InputsDataType>> = memo((props) => {
             {!withoutButton && (
                 <Button
                     type="submit"
+                    loading={loading}
                     text={
                         buttonProps?.text || (
                             <Typography variant={'button1'}>

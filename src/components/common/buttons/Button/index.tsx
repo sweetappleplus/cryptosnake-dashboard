@@ -10,8 +10,8 @@ type PropsType = {
     type?: 'submit'
     buttonClass?: string
     text: ReactNode
-    disabled?: false
-    loading?: false
+    disabled?: boolean
+    loading?: boolean
     startIcon?: ReactNode
 }
 

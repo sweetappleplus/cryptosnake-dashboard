@@ -1,5 +1,5 @@
 import React, { FC } from 'react'
-import { Box, Grid, makeStyles } from '@material-ui/core'
+import { Grid, makeStyles } from '@material-ui/core'
 import { MetaMaskButton } from 'components/common'
 import { useTranslation } from 'react-i18next'
 import clsx from 'clsx'
@@ -11,12 +11,12 @@ const useStyles = makeStyles((theme) => ({
         minHeight: '100vh',
     },
     title: {
-        fontSize: 40,
+        fontSize: 55,
         [theme.breakpoints.up('sm')]: {
-            fontSize: 55,
+            fontSize: 64,
         },
         [theme.breakpoints.up('lg')]: {
-            fontSize: 70,
+            fontSize: 90,
         },
     },
     family: {
@@ -28,12 +28,13 @@ const useStyles = makeStyles((theme) => ({
     },
     text: {
         margin: '50px 0px',
-        fontSize: 10,
+        fontSize: 16,
+        lineHeight: '40px',
         [theme.breakpoints.up('sm')]: {
-            fontSize: 15,
+            fontSize: 28,
         },
         [theme.breakpoints.up('lg')]: {
-            fontSize: 18,
+            fontSize: 32,
         },
     },
 }))
@@ -56,11 +57,12 @@ const ConnectPage: FC = () => {
             <Grid item className={clsx(styles.family, styles.title)}>
                 SNAKE
             </Grid>
-            <Box className={clsx(styles.family, styles.text)}>
-                <Typography variant={'button1'}>
-                    {t('CONNECT.INSERT')}
-                </Typography>
-            </Box>
+            <Typography
+                variant={'button1'}
+                className={clsx(styles.family, styles.text)}
+            >
+                {t('CONNECT.INSERT')}
+            </Typography>
             <MetaMaskButton />
         </Grid>
     )

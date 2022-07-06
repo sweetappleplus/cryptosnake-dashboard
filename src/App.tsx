@@ -5,8 +5,17 @@ import { theme } from 'lib'
 import routes from 'pages'
 import { Provider } from 'react-redux'
 import store from 'store'
+import { useTranslation } from 'react-i18next'
+
+// axios.defaults.baseURL = process.env.REACT_APP_PUBLIC_API_REFERRAL_BASE
 
 const App = () => {
+    const {
+        i18n: { language },
+    } = useTranslation()
+
+    // setupAxios(axios, store, language)
+
     return (
         <BrowserRouter>
             <Provider store={store}>

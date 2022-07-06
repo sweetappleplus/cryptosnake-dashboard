@@ -83,7 +83,7 @@ const useStyles = makeStyles(
             lineHeight: '24px',
         },
     }),
-    { name: 'generateOtpPopup' }
+    { name: 'typography' }
 )
 type CustomVariant =
     | 'base1_semibold'
