@@ -1,40 +1,32 @@
 import { ActionTypes, InitialTypes } from 'types/store/redusersType'
-import { loginReduxApi } from 'store/auth/login/api'
-
-type LoginDataType = {
-    value: string
-    title: string
-}
+import { AuthActionTypes, LoginDataType } from 'store/auth/login/types'
 
 const initialState = {
     loading: false,
     error: null,
-    data: {
-        value: '',
-        title: '',
-    },
+    data: {},
 }
 
 export const reducer = (
     state: InitialTypes<LoginDataType> = initialState,
-    action: ActionTypes<LoginDataType>
+    action: ActionTypes<AuthActionTypes, LoginDataType>
 ) => {
     switch (action.type) {
-        case loginReduxApi.actionTypes.loading: {
+        case AuthActionTypes.LOGIN_LOADING: {
             const { loading } = action
             return {
                 ...state,
                 loading,
             }
         }
-        case loginReduxApi.actionTypes.error: {
+        case AuthActionTypes.LOGIN_ERROR: {
             const { error } = action
             return {
                 ...state,
                 error,
             }
         }
-        case loginReduxApi.actionTypes.setData: {
+        case AuthActionTypes.LOGIN_DATA: {
             const { data } = action
             return {
                 ...state,

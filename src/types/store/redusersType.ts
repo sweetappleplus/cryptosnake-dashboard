@@ -1,14 +1,20 @@
-import { ActionType } from 'lib/createReduxApi'
-
 export type InitialTypes<T> = {
     loading: boolean
     error: null | string
     data: T
 }
 
-export type ActionTypes<T> = {
-    type: ActionType
+export type ActionTypes<T, D> = {
+    type: T
     loading: boolean
     error: null | string
-    data: T
+    data: D
 }
+
+export type ErrorTypes =
+    | {
+          message: string
+          error: string
+          statusCode: string
+      }
+    | string

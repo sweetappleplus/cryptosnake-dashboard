@@ -10,9 +10,9 @@ import { useTranslation } from 'react-i18next'
 // axios.defaults.baseURL = process.env.REACT_APP_PUBLIC_API_REFERRAL_BASE
 
 const App = () => {
-    const {
-        i18n: { language },
-    } = useTranslation()
+    // const {
+    //     i18n: { language },
+    // } = useTranslation()
 
     // setupAxios(axios, store, language)
 

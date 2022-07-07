@@ -1,6 +1,7 @@
 import { createStore, compose, applyMiddleware } from 'redux'
 import createSagaMiddleware from 'redux-saga'
-import { rootReducer, rootSaga } from 'store/root.reducer'
+import { rootReducer } from 'store/root.reducer'
+import { rootSaga } from 'store/root.saga'
 
 const sagaMiddleware = createSagaMiddleware()
 

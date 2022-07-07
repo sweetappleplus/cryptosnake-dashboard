@@ -1,14 +1,12 @@
 import { Button, makeStyles } from '@material-ui/core'
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import { ReactComponent as MetamaskSVG } from 'assets/icons/metamask.svg'
 import { useTranslation } from 'react-i18next'
-import {
-    fetchPostLoginAccount,
-    fetchPostNonceAccount,
-} from 'cruds/account/account.crud'
+import { postNonceAccount } from 'cruds/account/account.crud'
 import { AxiosResponse } from 'axios'
-import { useNavigate } from 'react-router-dom'
-import { ethers } from 'ethers'
+import Web3 from 'web3'
+import { useDispatch } from 'react-redux'
+import { loginAsync } from 'store/auth/login/actions'
 
 const useStyles = makeStyles((theme) => ({
     button: {
@@ -20,51 +18,73 @@ const useStyles = makeStyles((theme) => ({
     },
 }))
 
-// type NonceType = {
-//     createDate: string
-//     id: string
-//     lang: 'en' | 'ru'
-//     message: { title: string; value: string }
-//     updateDate: string
-//     value: string
-//     walletAddress: string
-// }
-
-type SignMessageType =
-    | {
-          address: string
-          signature: string
-          message: string
-      }
-    | undefined
+const NONCE_MESSAGE_NAME = 'Crypto snake referral auth sign'
 
 const MetaMaskButton = () => {
     const { t } = useTranslation()
     const styles = useStyles()
-    const navigate = useNavigate()
+    const dispatch = useDispatch()
+
+    const web3 = new Web3(Web3.givenProvider)
+    const [signature, setSignature] = useState('')
+    const [loginData, setLoginData] = useState({
+        value: '',
+        walletAddress: '',
+    })
 
     // @ts-ignore
-    const signMessage: (message: string) => Promise<SignMessageType> = async (
-        message
+    const signMessage = async (
+        message: string,
+        value: string,
+        from: string
     ) => {
-        try {
-            if (!window.ethereum)
-                throw new Error('No crypto wallet found. Please install it.')
+        const msgParams = JSON.stringify({
+            domain: {
+                //todo 56 on Mainnet
+                //97 for Testnet
+                chainId: 97,
+                name: NONCE_MESSAGE_NAME,
+                version: '1',
+            },
+            message: {
+                title: message,
+                value: value,
+            },
+            primaryType: 'Auth',
+            types: {
+                EIP712Domain: [
+                    { name: 'name', type: 'string' },
+                    { name: 'version', type: 'string' },
+                    { name: 'chainId', type: 'uint256' },
+                ],
+                Auth: [
+                    { name: 'title', type: 'string' },
+                    { name: 'value', type: 'string' },
+                ],
+            },
+        })
 
-            // @ts-ignore
-            const provider = new ethers.providers.Web3Provider(window.ethereum)
-            const signer = provider.getSigner()
-            const signature = await signer.signMessage(message)
-            const address = await signer.getAddress()
+        const params = [from, msgParams]
+        const method = 'eth_signTypedData_v4'
 
-            return {
-                message,
-                signature,
-                address,
+        // @ts-ignore
+        web3?.currentProvider?.sendAsync(
+            {
+                method,
+                params,
+                from,
+            },
+            function (
+                err: any,
+                result: { error: { message: string }; result: string }
+            ) {
+                if (err) return console.dir(err)
+
+                if (result.error) return console.error('ERROR', result)
+                setSignature(result.result)
             }
-        } catch (err) {
-            console.error('err', err)
-        }
+        )
+        return signature
     }
 
     const handleClick = async () => {
@@ -75,30 +95,37 @@ const MetaMaskButton = () => {
 
             if (accounts) {
                 try {
-                    const nonceData: AxiosResponse =
-                        await fetchPostNonceAccount(accounts[0])
-
-                    console.log('nonceData', nonceData)
-                    console.log('accounts', accounts)
+                    const nonceData: AxiosResponse = await postNonceAccount(
+                        accounts[0]
+                    )
 
                     const { walletAddress, message, value } = nonceData?.data
 
-                    const signData = await signMessage(message?.title)
-                    console.log('signData', signData)
+                    await signMessage(
+                        message?.title,
+                        value,
+                        accounts[0] as string
+                    )
 
-                    message?.value
-                        ? await fetchPostLoginAccount({
-                              walletAddress: walletAddress,
-                              value: value,
-                              signature: signData?.signature,
-                          })
-                        : navigate('/registration')
+                    setLoginData({ value, walletAddress })
                 } catch (error) {
                     console.error(error)
                 }
             }
         }
     }
+
+    useEffect(() => {
+        loginData?.value &&
+            signature &&
+            dispatch(
+                loginAsync({
+                    value: loginData.value,
+                    walletAddress: loginData.walletAddress,
+                    signature,
+                })
+            )
+    }, [signature, loginData, dispatch])
 
     return (
         <Button
