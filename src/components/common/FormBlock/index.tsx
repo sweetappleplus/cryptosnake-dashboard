@@ -29,6 +29,10 @@ const useStyles = makeStyles(
             minWidth: '18rem',
             margin: '1rem 0 0 0',
         },
+
+        message: {
+            padding: '10px 20px 0 20px',
+        },
     }),
     { name: 'formBLock' }
 )
@@ -45,13 +49,14 @@ type ButtonsType = {
 
 type FormPropsType<T> = {
     formId: string
-    onSubmit: (data: {}) => void
+    onSubmit: (data: any) => void
     initialValues?: InitialValuesType | {}
     inputsData: T[]
     withoutButton?: boolean
     buttonProps?: ButtonsType
     loading?: boolean
     className?: string
+    error?: string
 }
 
 const FormBlock: FC<FormPropsType<InputsDataType>> = memo((props) => {
@@ -64,6 +69,7 @@ const FormBlock: FC<FormPropsType<InputsDataType>> = memo((props) => {
         buttonProps,
         className = '',
         loading = false,
+        error = '',
     } = props
     const {
         t,
@@ -130,6 +136,15 @@ const FormBlock: FC<FormPropsType<InputsDataType>> = memo((props) => {
                 />
             ))}
 
+            {error && (
+                <Typography
+                    variant={'caption2_medium'}
+                    color={'error'}
+                    className={styles.message}
+                >
+                    {error}
+                </Typography>
+            )}
             {!withoutButton && (
                 <Button
                     type="submit"

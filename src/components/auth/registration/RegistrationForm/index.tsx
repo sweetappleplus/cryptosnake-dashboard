@@ -1,4 +1,4 @@
-import React, { FC, useCallback, useMemo } from 'react'
+import React, { FC, useCallback, useEffect, useMemo } from 'react'
 import { Divider, Grid, makeStyles } from '@material-ui/core'
 import { ReactComponent as LoginSVG } from 'assets/icons/login.svg'
 import { ReactComponent as PhoneSVG } from 'assets/icons/phone.svg'
@@ -7,6 +7,12 @@ import { useTranslation } from 'react-i18next'
 import Typography from 'components/common/Typography'
 import FormBlock from 'components/common/FormBlock'
 import { getInputsType } from 'lib'
+import { localStorageService } from 'utils'
+import { useDispatch, useSelector } from 'react-redux'
+import { registrationAsync } from 'store/auth/login/actions'
+import { PostRegistrationAccountType } from 'types/cruds/account'
+import { useNavigate } from 'react-router-dom'
+import { userLoginError } from 'store/auth/login/selectors'
 
 const useStyles = makeStyles((theme) => ({
     form: {
@@ -52,14 +58,34 @@ const RegistrationForm: FC = () => {
         t,
         i18n: { language },
     } = useTranslation()
-
     const styles = useStyles()
-
+    const dispatch = useDispatch()
+    const navigate = useNavigate()
+    const registrationError = useSelector(userLoginError)
     const inputsData = useMemo(() => getInputsType(t), [language])
+    console.log(registrationError)
+    const walletAddress = localStorageService.walletAddress.get()
+    const signature = localStorageService.signature.get()
 
-    const handleSubmit = useCallback((data: any) => {
-        console.log(data)
-    }, [])
+    const handleSubmit = useCallback(
+        (data: PostRegistrationAccountType) => {
+            dispatch(
+                registrationAsync({
+                    walletAddress: walletAddress as string,
+                    fullName: data.fullName,
+                    email: data.email,
+                    phone: data.phone,
+                })
+            )
+        },
+        [walletAddress]
+    )
+
+    useEffect(() => {
+        if (!signature || !walletAddress) {
+            navigate('/connect')
+        }
+    }, [signature, walletAddress])
 
     return (
         <Grid container className={styles.form}>
@@ -83,7 +109,7 @@ const RegistrationForm: FC = () => {
                 formId="registration"
                 onSubmit={handleSubmit}
                 initialValues={{
-                    fullName: 'ascx',
+                    fullName: '',
                 }}
                 inputsData={[
                     {
@@ -99,6 +125,7 @@ const RegistrationForm: FC = () => {
                         startAdornment: <EmailSVG />,
                     },
                 ]}
+                error={registrationError}
             />
         </Grid>
     )

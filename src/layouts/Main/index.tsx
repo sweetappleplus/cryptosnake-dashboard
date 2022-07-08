@@ -1,7 +1,10 @@
 import { Grid } from '@material-ui/core'
 import { makeStyles } from '@material-ui/core'
 import { Header, Main, Sidebar } from 'components/common'
-import { FC, ReactElement } from 'react'
+import { FC, ReactElement, useEffect } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
+import { userLoginData } from 'store/auth/login/selectors'
+import { accountAsync } from 'store/auth/login/actions'
 
 type PropsType = {
     children: ReactElement
@@ -16,6 +19,14 @@ const useStyles = makeStyles((theme) => ({
 
 const MainLayout: FC<PropsType> = ({ children }) => {
     const styles = useStyles()
+    const dispatch = useDispatch()
+    const account = useSelector(userLoginData)
+
+    console.log(account)
+
+    useEffect(() => {
+        dispatch(accountAsync())
+    }, [dispatch])
 
     return (
         <Grid container direction="row" className={styles.root}>

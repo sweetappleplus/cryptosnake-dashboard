@@ -7,6 +7,7 @@ import { AxiosResponse } from 'axios'
 import Web3 from 'web3'
 import { useDispatch } from 'react-redux'
 import { loginAsync } from 'store/auth/login/actions'
+import { localStorageService } from 'utils'
 
 const useStyles = makeStyles((theme) => ({
     button: {
@@ -92,8 +93,9 @@ const MetaMaskButton = () => {
             const accounts = await window.ethereum.request<string[]>({
                 method: 'eth_requestAccounts',
             })
-
+            console.log(accounts)
             if (accounts) {
+                localStorageService.walletAddress.set(accounts[0] as string)
                 try {
                     const nonceData: AxiosResponse = await postNonceAccount(
                         accounts[0]
@@ -116,8 +118,8 @@ const MetaMaskButton = () => {
     }
 
     useEffect(() => {
-        loginData?.value &&
-            signature &&
+        if (loginData?.value && signature) {
+            localStorageService.signature.set(signature)
             dispatch(
                 loginAsync({
                     value: loginData.value,
@@ -125,6 +127,7 @@ const MetaMaskButton = () => {
                     signature,
                 })
             )
+        }
     }, [signature, loginData, dispatch])
 
     return (

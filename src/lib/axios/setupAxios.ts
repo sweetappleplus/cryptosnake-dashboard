@@ -29,6 +29,7 @@ export function setupAxios(
     axios.interceptors.request.use(
         (config) => {
             const token = localStorageService.getAccessToken()
+            console.log('asdf', token)
 
             if (token) {
                 config.headers = {
@@ -78,7 +79,7 @@ export function setupAxios(
                 return new Promise(function (resolve, reject) {
                     axios
                         .post(
-                            `${process.env.REACT_APP_PUBLIC_API_REFERRAL_BASE}/account/refresh-token`,
+                            `${process.env.REACT_APP_PUBLIC_API_REFERRAL_BASE}/api/1.0/account/refresh-token`,
                             {
                                 token: refreshToken,
                             }

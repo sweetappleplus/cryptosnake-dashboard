@@ -1,6 +1,12 @@
-import { put } from 'redux-saga/effects'
-import { LoginResponseType } from 'store/auth/login/types'
+import { put, takeLeading, call } from 'redux-saga/effects'
 import {
+    AuthActionTypes,
+    LoginDataType,
+    LoginResponseType,
+    NonceResponseType,
+} from 'store/auth/login/types'
+import {
+    loginAsync,
     requestLoginData,
     requestLoginError,
     requestLoginLoading,
@@ -9,17 +15,46 @@ import { AnyAction } from 'redux'
 import { DataPayloadType } from 'types/store/actionsType'
 import { ErrorsType } from 'types/store/errorsType'
 import { ERRORS_ACCOUNT_IS_NOT_FOUND } from '@constants/errors'
-import { redirect } from 'utils'
-import { postLoginAccount } from 'cruds/account/account.crud'
+import { isEmpty, localStorageService, redirect } from 'utils'
+import {
+    getAccount,
+    postLoginAccount,
+    postLogoutAccount,
+    postNonceAccount,
+    postRegistrationAccount,
+} from 'cruds/account/account.crud'
+import { AxiosResponse } from 'axios'
+import { PostRegistrationAccountType } from 'types/cruds/account'
+
+export function* account() {
+    yield put(requestLoginError(''))
+    yield put(requestLoginLoading(false))
+    try {
+        yield put(requestLoginLoading(true))
+        const { data } = yield getAccount()
+        yield put(requestLoginData(data))
+    } catch (error) {
+        const errorMessage = (error as ErrorsType).response?.data?.message
+        yield put(requestLoginError(errorMessage))
+    } finally {
+        yield put(requestLoginLoading(false))
+    }
+}
 
 export function* login({ payload }: AnyAction) {
     yield put(requestLoginError(''))
     yield put(requestLoginLoading(false))
     try {
         yield put(requestLoginLoading(true))
-        const response: DataPayloadType<LoginResponseType> =
-            yield postLoginAccount(payload)
-        yield put(requestLoginData(response?.data))
+        const { data } = yield postLoginAccount(payload)
+        yield put(requestLoginData(data))
+
+        localStorageService.setAuthTokens({
+            accessToken: data?.accessToken,
+            refreshToken: data?.refreshToken,
+        })
+
+        // redirect('/home')
     } catch (error) {
         const errorMessage = (error as ErrorsType).response?.data?.message
         yield put(requestLoginError(errorMessage))
@@ -33,5 +68,48 @@ export function* login({ payload }: AnyAction) {
         }
     } finally {
         yield put(requestLoginLoading(false))
+    }
+}
+
+export function* logout() {
+    yield postLogoutAccount()
+    localStorageService.deleteAuthTokens()
+    redirect('/connect')
+}
+
+function* postNonce({ payload }: AnyAction) {
+    yield postNonceAccount(payload.walletAddress)
+}
+
+function* postRegistration(payload: PostRegistrationAccountType) {
+    yield postRegistrationAccount(payload)
+}
+
+export function* registration({ payload }: AnyAction) {
+    try {
+        const signature = localStorageService.signature.get()
+
+        !signature && redirect('/connect')
+
+        const registrationData: {} = yield postRegistration(payload)
+        console.log('registrationData', registrationData)
+        console.log('signature', signature)
+
+        if (!isEmpty(registrationData) && signature) {
+            console.log('true')
+            const nonceData: NonceResponseType = yield postNonce(
+                payload.walletAddress
+            )
+            const { walletAddress, value } = nonceData?.data
+
+            yield loginAsync({
+                value: value,
+                walletAddress: walletAddress,
+                signature,
+            })
+        } else redirect('/connect')
+    } catch (error) {
+        const errorMessage = (error as ErrorsType).response?.data?.message
+        yield put(requestLoginError(errorMessage))
     }
 }

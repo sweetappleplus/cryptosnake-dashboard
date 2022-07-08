@@ -4,7 +4,9 @@ import { AuthActionTypes, LoginDataType } from 'store/auth/login/types'
 const initialState = {
     loading: false,
     error: null,
-    data: {},
+    data: {
+        account: {},
+    },
 }
 
 export const reducer = (
