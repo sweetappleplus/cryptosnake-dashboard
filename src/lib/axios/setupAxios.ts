@@ -1,7 +1,7 @@
-// import { logoutAction } from 'store/auth/middleware'
 import { AxiosStatic } from 'axios'
 import { Store, EmptyObject, AnyAction } from 'redux'
 import { localStorageService } from 'utils'
+import { logoutAsync } from 'store/auth/login/actions'
 
 let isRefreshing = false
 let failedQueue: {
@@ -29,7 +29,6 @@ export function setupAxios(
     axios.interceptors.request.use(
         (config) => {
             const token = localStorageService.getAccessToken()
-            console.log('asdf', token)
 
             if (token) {
                 config.headers = {
@@ -78,12 +77,9 @@ export function setupAxios(
 
                 return new Promise(function (resolve, reject) {
                     axios
-                        .post(
-                            `${process.env.REACT_APP_PUBLIC_API_REFERRAL_BASE}/api/1.0/account/refresh-token`,
-                            {
-                                token: refreshToken,
-                            }
-                        )
+                        .post(`/api/1.0/account/refresh-token`, {
+                            token: refreshToken,
+                        })
                         .then(({ data }) => {
                             localStorageService.setAuthTokens(data)
                             axios.defaults.headers.common.Authorization = `Bearer ${data.token}`
@@ -94,7 +90,7 @@ export function setupAxios(
                         .catch((err) => {
                             processQueue(err, null)
                             reject(err)
-                            // store.dispatch(logoutAction({ redirectPath: '/' }))
+                            store.dispatch(logoutAsync({ redirectPath: '/' }))
                         })
                         .finally(() => {
                             isRefreshing = false

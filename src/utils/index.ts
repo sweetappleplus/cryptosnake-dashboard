@@ -1,5 +1,6 @@
-export { isNil } from 'utils/isNil'
+export { isNullable } from 'utils/isNullable'
 export { getValidationRules } from 'utils/validationRules'
 export { localStorageService } from 'utils/localeStorageService'
 export { redirect } from 'utils/redirect'
 export { isEmpty } from 'utils/isEmpty'
+export { getInputsType } from 'utils/inputsTypes'

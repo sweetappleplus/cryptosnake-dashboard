@@ -93,12 +93,12 @@ const MetaMaskButton = () => {
             const accounts = await window.ethereum.request<string[]>({
                 method: 'eth_requestAccounts',
             })
-            console.log(accounts)
+
             if (accounts) {
                 localStorageService.walletAddress.set(accounts[0] as string)
                 try {
                     const nonceData: AxiosResponse = await postNonceAccount(
-                        accounts[0]
+                        accounts[0] as string
                     )
 
                     const { walletAddress, message, value } = nonceData?.data

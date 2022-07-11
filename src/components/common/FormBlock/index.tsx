@@ -1,6 +1,6 @@
 import React, { memo, FC, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useForm } from 'react-hook-form'
+import { useForm, UseFormRegister } from 'react-hook-form'
 import { Input } from 'components/common/inputs'
 import { Button } from 'components/common/buttons'
 import Typography from 'components/common/Typography'
@@ -47,7 +47,7 @@ type ButtonsType = {
     disabled: boolean
 }
 
-type FormPropsType<T> = {
+type PropsType<T> = {
     formId: string
     onSubmit: (data: any) => void
     initialValues?: InitialValuesType | {}
@@ -59,7 +59,7 @@ type FormPropsType<T> = {
     error?: string
 }
 
-const FormBlock: FC<FormPropsType<InputsDataType>> = memo((props) => {
+const FormBlock: FC<PropsType<InputsDataType>> = memo((props) => {
     const {
         formId = '',
         onSubmit,
@@ -88,9 +88,9 @@ const FormBlock: FC<FormPropsType<InputsDataType>> = memo((props) => {
         () =>
             inputsData.reduce(
                 (acc: InitialValuesType, currentValue): object => {
-                    const validationRule =
-                        // @ts-ignore
-                        helperValidationRules[currentValue?.name]
+                    const validationRule = (helperValidationRules as any)[
+                        currentValue?.name
+                    ]
 
                     if (validationRule) {
                         acc[currentValue?.name] = validationRule
@@ -128,11 +128,9 @@ const FormBlock: FC<FormPropsType<InputsDataType>> = memo((props) => {
             {inputsData.map((inputData, i) => (
                 <Input
                     key={`input_${formId}_${i}`}
+                    {...(register as UseFormRegister<any>)(inputData.name)}
                     {...inputData}
-                    // @ts-ignore
-                    {...register(inputData.name)}
-                    error={!!errors[inputData.name]}
-                    errorMessage={errors[inputData.name]?.message}
+                    error={errors[inputData.name]?.message}
                 />
             ))}
 

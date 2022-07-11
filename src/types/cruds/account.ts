@@ -12,9 +12,3 @@ export type PostRegistrationAccountType = {
     phone: string
     ref?: string
 }
-
-export type PostLoginAccountType = {
-    value: string
-    walletAddress: string
-    signature: string
-}

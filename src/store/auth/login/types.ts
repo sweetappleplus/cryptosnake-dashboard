@@ -10,15 +10,15 @@ export type LoginAsyncType = {
     signature: string
 }
 
+export type LogoutAsyncType = {
+    redirectPath?: string
+}
+
 export type NonceResponseType = {
     data: {
         walletAddress: string
         value: string
     }
-}
-
-export type LoginResponseType = {
-    payload: object
 }
 
 export enum AuthActionTypes {

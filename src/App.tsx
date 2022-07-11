@@ -6,12 +6,8 @@ import routes from 'pages'
 import { Provider, useDispatch, useSelector } from 'react-redux'
 import store from 'store'
 import { useTranslation } from 'react-i18next'
-import { accountAsync } from 'store/auth/login/actions'
-import { userLoginData } from 'store/auth/login/selectors'
 import { setupAxios } from 'lib/axios'
 import axios from 'axios'
-
-// axios.defaults.baseURL = process.env.REACT_APP_PUBLIC_API_REFERRAL_BASE
 
 const App = () => {
     const {

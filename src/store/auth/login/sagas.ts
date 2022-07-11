@@ -1,10 +1,5 @@
-import { put, takeLeading, call } from 'redux-saga/effects'
-import {
-    AuthActionTypes,
-    LoginDataType,
-    LoginResponseType,
-    NonceResponseType,
-} from 'store/auth/login/types'
+import { put } from 'redux-saga/effects'
+import { NonceResponseType } from 'store/auth/login/types'
 import {
     loginAsync,
     requestLoginData,
@@ -12,7 +7,6 @@ import {
     requestLoginLoading,
 } from 'store/auth/login/actions'
 import { AnyAction } from 'redux'
-import { DataPayloadType } from 'types/store/actionsType'
 import { ErrorsType } from 'types/store/errorsType'
 import { ERRORS_ACCOUNT_IS_NOT_FOUND } from '@constants/errors'
 import { isEmpty, localStorageService, redirect } from 'utils'
@@ -23,7 +17,6 @@ import {
     postNonceAccount,
     postRegistrationAccount,
 } from 'cruds/account/account.crud'
-import { AxiosResponse } from 'axios'
 import { PostRegistrationAccountType } from 'types/cruds/account'
 
 export function* account() {
@@ -71,10 +64,18 @@ export function* login({ payload }: AnyAction) {
     }
 }
 
-export function* logout() {
+export function* logout({ payload }: AnyAction) {
+    const { redirectPath = null } = payload
+
+    const authToken = localStorageService.getAccessToken()
+    if (!authToken) return
+
     yield postLogoutAccount()
     localStorageService.deleteAuthTokens()
-    redirect('/connect')
+
+    if (redirectPath) {
+        redirect(redirectPath)
+    }
 }
 
 function* postNonce({ payload }: AnyAction) {

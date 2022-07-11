@@ -10,8 +10,7 @@ type PropsType = {
     inputClass?: string
     disabled?: boolean
     isRequired?: boolean
-    error?: boolean
-    errorMessage?: string
+    error?: string
 }
 
 const useStyles = makeStyles((theme) => ({
@@ -38,7 +37,7 @@ const useStyles = makeStyles((theme) => ({
 }))
 
 const Input = React.forwardRef<HTMLInputElement, PropsType>(
-    ({ inputClass, isRequired, errorMessage, error, ...others }, ref) => {
+    ({ inputClass, isRequired, error, ...others }, ref) => {
         const styles = useStyles()
 
         return (
@@ -56,7 +55,7 @@ const Input = React.forwardRef<HTMLInputElement, PropsType>(
                         color={'error'}
                         className={styles.message}
                     >
-                        {errorMessage}
+                        {error}
                     </Typography>
                 )}
             </Box>

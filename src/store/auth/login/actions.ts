@@ -2,7 +2,7 @@ import {
     AuthActionTypes,
     LoginAsyncType,
     LoginDataType,
-    LoginResponseType,
+    LogoutAsyncType,
 } from 'store/auth/login/types'
 import {
     ActionWithoutPayloadType,
@@ -29,8 +29,10 @@ type GetRegistrationAsyncActionType = ActionWithPayloadType<
 type GetAccountAsyncActionType =
     ActionWithoutPayloadType<AuthActionTypes.ACCOUNT_ASYNC>
 
-type LogoutAsyncActionType =
-    ActionWithoutPayloadType<AuthActionTypes.LOGOUT_ASYNC>
+type LogoutAsyncActionType = ActionWithPayloadType<
+    AuthActionTypes.LOGOUT_ASYNC,
+    LogoutAsyncType
+>
 
 export const requestLoginLoading = (
     loading: LoadingPayloadType
@@ -66,6 +68,8 @@ export const accountAsync = (): GetAccountAsyncActionType => {
     return { type: AuthActionTypes.ACCOUNT_ASYNC }
 }
 
-export const logoutAsync = (): LogoutAsyncActionType => {
-    return { type: AuthActionTypes.LOGOUT_ASYNC }
+export const logoutAsync = (
+    payload: LogoutAsyncType
+): LogoutAsyncActionType => {
+    return { type: AuthActionTypes.LOGOUT_ASYNC, payload }
 }
