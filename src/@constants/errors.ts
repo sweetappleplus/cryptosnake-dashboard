@@ -1,1 +1,5 @@
 export const ERRORS_ACCOUNT_IS_NOT_FOUND = 'account is not found.'
+export const ERRORS_SIGNATURE_IS_NOT_VALID = 'Signature is not valid.'
+export const ERRORS_NONCE_IS_NOT_VALID = 'Nonce is not found.'
+export const ERRORS_ACCOUNT_WITH_WALLETADDRESS = 'Account with walletAddress'
+export const ERRORS_ALREADY_EXISTS = 'already exists.'

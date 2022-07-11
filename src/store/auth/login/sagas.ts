@@ -8,7 +8,13 @@ import {
 } from 'store/auth/login/actions'
 import { AnyAction } from 'redux'
 import { ErrorsType } from 'types/store/errorsType'
-import { ERRORS_ACCOUNT_IS_NOT_FOUND } from '@constants/errors'
+import {
+    ERRORS_ACCOUNT_IS_NOT_FOUND,
+    ERRORS_ACCOUNT_WITH_WALLETADDRESS,
+    ERRORS_ALREADY_EXISTS,
+    ERRORS_NONCE_IS_NOT_VALID,
+    ERRORS_SIGNATURE_IS_NOT_VALID,
+} from '@constants/errors'
 import { isEmpty, localStorageService, redirect } from 'utils'
 import {
     getAccount,
@@ -53,9 +59,15 @@ export function* login({ payload }: AnyAction) {
         yield put(requestLoginError(errorMessage))
 
         switch (errorMessage) {
+            case ERRORS_NONCE_IS_NOT_VALID:
+            case ERRORS_SIGNATURE_IS_NOT_VALID:
+                redirect('/connect')
+                break
+
             case ERRORS_ACCOUNT_IS_NOT_FOUND:
                 redirect('/registration')
                 break
+
             default:
                 return
         }
@@ -112,5 +124,11 @@ export function* registration({ payload }: AnyAction) {
     } catch (error) {
         const errorMessage = (error as ErrorsType).response?.data?.message
         yield put(requestLoginError(errorMessage))
+
+        const isAccountExist =
+            errorMessage.includes(ERRORS_ACCOUNT_WITH_WALLETADDRESS) &&
+            errorMessage.includes(ERRORS_ALREADY_EXISTS)
+
+        isAccountExist && redirect('/connect')
     }
 }
