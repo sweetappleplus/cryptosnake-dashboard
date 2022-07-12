@@ -21,7 +21,7 @@ const useStyles = makeStyles((theme) => ({
     input: {
         color: theme.palette.text.primary,
         width: '100%',
-        background: '#080D12',
+        background: theme.palette.background.default,
         borderRadius: 7,
     },
 

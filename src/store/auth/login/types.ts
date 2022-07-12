@@ -18,13 +18,6 @@ export type LogoutAsyncType = {
     redirectPath?: string
 }
 
-export type NonceResponseType = {
-    data: {
-        walletAddress: string
-        value: string
-    }
-}
-
 export enum AuthActionTypes {
     LOGIN_ASYNC = 'LOGIN_ASYNC',
     LOGIN_REGISTRATION_ASYNC = 'LOGIN_REGISTRATION_ASYNC',

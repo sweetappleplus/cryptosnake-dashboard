@@ -18,28 +18,4 @@ export const localStorageService = {
         localStorage.removeItem('r_a_t')
         localStorage.removeItem('r_r_t')
     },
-
-    walletAddress: {
-        set: (walletAddress: string) => {
-            localStorage.setItem('w_a', walletAddress)
-        },
-        get: () => {
-            return localStorage.getItem('w_a')
-        },
-        delete: () => {
-            localStorage.removeItem('w_a')
-        },
-    },
-
-    signature: {
-        set: (signature: string) => {
-            localStorage.setItem('l_s', signature)
-        },
-        get: () => {
-            return localStorage.getItem('l_s')
-        },
-        delete: () => {
-            localStorage.removeItem('l_s')
-        },
-    },
 }

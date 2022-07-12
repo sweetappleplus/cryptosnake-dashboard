@@ -26,7 +26,6 @@ const useStyles = makeStyles((theme) => ({
             background: '#159b15',
         },
     },
-    buttonProgress: {},
 }))
 
 const Button: FC<PropsType> = ({

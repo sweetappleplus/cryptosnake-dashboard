@@ -17,8 +17,8 @@ export type PostRegistrationAccountType = {
 
 export type AccountType = {
     id: string
-    createDate: string
-    updateDate: string
+    createDate: Date
+    updateDate: Date
     fullName: string
     blocked: boolean
     lang: LanguageTypes
@@ -32,7 +32,7 @@ export type AccountType = {
         description: string
         account: string
         id: string
-        createDate: string
-        updateDate: string
+        createDate: Date
+        updateDate: Date
     }
 }

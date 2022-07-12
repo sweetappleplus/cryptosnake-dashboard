@@ -27,7 +27,6 @@ export function* account() {
 
         const { data } = yield getAccount()
 
-        console.log(data)
         yield put(loginReduxApi.actionCreators.setData(data))
     } catch (error) {
         const errorMessage = (error as ErrorsType).response?.data?.message
@@ -95,7 +94,6 @@ function* postRegistration(payload: PostRegistrationAccountType) {
 export function* registration({ payload }: AnyAction) {
     try {
         yield postRegistration(payload)
-
         redirect('/connect')
     } catch (error) {
         const errorMessage = (error as ErrorsType).response?.data?.message
@@ -104,6 +102,7 @@ export function* registration({ payload }: AnyAction) {
         const isAccountExist =
             errorMessage.includes(ERRORS_ACCOUNT_WITH_WALLETADDRESS) &&
             errorMessage.includes(ERRORS_ALREADY_EXISTS)
+
         isAccountExist && redirect('/connect')
     }
 }

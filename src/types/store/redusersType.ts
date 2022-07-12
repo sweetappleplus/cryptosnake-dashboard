@@ -10,11 +10,3 @@ export type ActionTypes<T, D> = {
     error: null | string
     data: D
 }
-
-export type ErrorTypes =
-    | {
-          message: string
-          error: string
-          statusCode: string
-      }
-    | string

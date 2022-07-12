@@ -35,7 +35,6 @@ const MetaMaskButton = () => {
         walletAddress: '',
     })
 
-    // @ts-ignore
     const signMessage = async (
         message: string,
         value: string,
@@ -97,7 +96,6 @@ const MetaMaskButton = () => {
             })
 
             if (accounts) {
-                localStorageService.walletAddress.set(accounts[0] as string)
                 try {
                     const nonceData: AxiosResponse = await postNonceAccount(
                         accounts[0] as string
@@ -114,7 +112,6 @@ const MetaMaskButton = () => {
                 } catch (error) {
                     const errorMessage = (error as ErrorsType).response?.data
                         ?.message
-                    debugger
 
                     errorMessage === ERRORS_ACCOUNT_NOT_FOUND &&
                         redirect('/registration')
@@ -126,7 +123,6 @@ const MetaMaskButton = () => {
 
     useEffect(() => {
         if (loginData?.value && signature) {
-            localStorageService.signature.set(signature)
             dispatch(
                 loginAsync({
                     value: loginData.value,

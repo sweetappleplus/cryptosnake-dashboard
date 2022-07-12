@@ -4,7 +4,7 @@ module.exports = function (app) {
     app.use(
         '/api',
         createProxyMiddleware({
-            target: 'https://referral-dev.herokuapp.com',
+            target: process.env.REACT_APP_PUBLIC_API_REFERRAL_BASE,
             changeOrigin: true,
         })
     )

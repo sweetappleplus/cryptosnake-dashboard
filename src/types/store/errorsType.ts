@@ -1,3 +1,3 @@
 export type ErrorsType = {
-    response: { data: { message: string } }
+    response: { data: { message: string; error?: string; statusCode?: string } }
 }

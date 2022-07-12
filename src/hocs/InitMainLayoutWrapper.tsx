@@ -1,7 +1,7 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { userLoginLoading } from 'store/auth/login/selectors'
-import { localStorageService, redirect } from 'utils'
+import { localStorageService } from 'utils'
 import { accountAsync } from 'store/auth/login/actions'
 import Loader from 'components/common/Loader'
 import { Box } from '@material-ui/core'

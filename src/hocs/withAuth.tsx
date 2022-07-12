@@ -6,14 +6,14 @@ type PropsType = {
 }
 
 const withAuth = (Wrapped: FC<PropsType>) => {
-    return function (props: PropsType) {
+    return function ({ children }: PropsType) {
         useEffect(() => {
             if (!localStorageService.getAccessToken()) {
                 redirect('/connect')
             }
         }, [])
 
-        return <Wrapped {...props} children={props.children} />
+        return <Wrapped children={children} />
     }
 }
 

@@ -29,7 +29,3 @@ export const postLoginAccount = (data: LoginAsyncType) => {
 export const postLogoutAccount = () => {
     return axios.post(`${API_ACCOUNT}/logout`)
 }
-
-export const postRefreshTokenAccount = (token: string) => {
-    return axios.post(`${API_ACCOUNT}/refresh-token`, { token })
-}
