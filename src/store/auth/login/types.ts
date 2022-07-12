@@ -1,8 +1,12 @@
-export type LoginDataType = {
-    account: object
-    accessToken?: string
-    refreshToken?: string
-}
+import { AccountType } from 'types/cruds/account'
+
+export type LoginDataType =
+    | {
+          account: AccountType
+          accessToken?: string
+          refreshToken?: string
+      }
+    | {}
 
 export type LoginAsyncType = {
     walletAddress: string
@@ -26,8 +30,4 @@ export enum AuthActionTypes {
     LOGIN_REGISTRATION_ASYNC = 'LOGIN_REGISTRATION_ASYNC',
     ACCOUNT_ASYNC = 'ACCOUNT_ASYNC',
     LOGOUT_ASYNC = 'LOGOUT_ASYNC',
-
-    LOGIN_LOADING = 'LOGIN_LOADING',
-    LOGIN_ERROR = 'LOGIN_ERROR',
-    LOGIN_DATA = 'LOGIN_DATA',
 }

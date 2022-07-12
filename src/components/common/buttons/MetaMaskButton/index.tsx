@@ -7,7 +7,9 @@ import { AxiosResponse } from 'axios'
 import Web3 from 'web3'
 import { useDispatch } from 'react-redux'
 import { loginAsync } from 'store/auth/login/actions'
-import { localStorageService } from 'utils'
+import { localStorageService, redirect } from 'utils'
+import { ErrorsType } from 'types/store/errorsType'
+import { ERRORS_ACCOUNT_NOT_FOUND } from '@constants/errors'
 
 const useStyles = makeStyles((theme) => ({
     button: {
@@ -108,9 +110,14 @@ const MetaMaskButton = () => {
                         value,
                         accounts[0] as string
                     )
-
                     setLoginData({ value, walletAddress })
                 } catch (error) {
+                    const errorMessage = (error as ErrorsType).response?.data
+                        ?.message
+                    debugger
+
+                    errorMessage === ERRORS_ACCOUNT_NOT_FOUND &&
+                        redirect('/registration')
                     console.error(error)
                 }
             }

@@ -6,11 +6,10 @@ import { ReactComponent as EmailSVG } from 'assets/icons/email.svg'
 import { useTranslation } from 'react-i18next'
 import Typography from 'components/common/Typography'
 import FormBlock from 'components/common/FormBlock'
-import { getInputsType, localStorageService } from 'utils'
+import { getInputsType } from 'utils'
 import { useDispatch, useSelector } from 'react-redux'
 import { registrationAsync } from 'store/auth/login/actions'
 import { PostRegistrationAccountType } from 'types/cruds/account'
-import { useNavigate } from 'react-router-dom'
 import { userLoginError } from 'store/auth/login/selectors'
 
 const useStyles = makeStyles((theme) => ({
@@ -59,32 +58,29 @@ const RegistrationForm: FC = () => {
     } = useTranslation()
     const styles = useStyles()
     const dispatch = useDispatch()
-    const navigate = useNavigate()
     const registrationError = useSelector(userLoginError)
     const inputsData = useMemo(() => getInputsType(t), [language])
-    console.log(registrationError)
-    const walletAddress = localStorageService.walletAddress.get()
-    const signature = localStorageService.signature.get()
 
     const handleSubmit = useCallback(
-        (data: PostRegistrationAccountType) => {
-            dispatch(
-                registrationAsync({
-                    walletAddress: walletAddress as string,
-                    fullName: data.fullName,
-                    email: data.email,
-                    phone: data.phone,
+        async (data: PostRegistrationAccountType) => {
+            if (window.ethereum) {
+                const accounts = await window.ethereum.request<string[]>({
+                    method: 'eth_requestAccounts',
                 })
-            )
+                if (accounts) {
+                    dispatch(
+                        registrationAsync({
+                            walletAddress: accounts[0],
+                            fullName: data.fullName,
+                            email: data.email,
+                            phone: data.phone,
+                        })
+                    )
+                }
+            }
         },
-        [walletAddress]
+        []
     )
-
-    useEffect(() => {
-        if (!signature || !walletAddress) {
-            navigate('/connect')
-        }
-    }, [signature, walletAddress])
 
     return (
         <Grid container className={styles.form}>

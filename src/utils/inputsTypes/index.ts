@@ -1,5 +1,5 @@
-import { InputsDataType, InputsType } from 'types/form'
 import { TFunction } from 'react-i18next'
+import { InputsDataType, InputsType } from 'types/form'
 
 export const getInputsType = (t: TFunction): InputsType<InputsDataType> => {
     return {

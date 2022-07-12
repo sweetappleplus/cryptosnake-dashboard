@@ -1,5 +1,3 @@
-import { AuthActionTypes, LoginDataType } from 'store/auth/login/types'
-
 export type ActionWithoutPayloadType<T> = {
     type: T
 }
@@ -15,21 +13,11 @@ export type ErrorPayloadType = string
 
 export type LoadingPayloadType = boolean
 
-export type DataPayloadType<T> = {
-    data: T
-}
+export type GetErrorActionType<T> = ActionWithPayloadType<T, ErrorPayloadType>
 
-export type GetErrorActionType = ActionWithPayloadType<
-    AuthActionTypes.LOGIN_ERROR,
-    ErrorPayloadType
->
-
-export type GetLoadingActionType = ActionWithPayloadType<
-    AuthActionTypes.LOGIN_LOADING,
+export type GetLoadingActionType<T> = ActionWithPayloadType<
+    T,
     LoadingPayloadType
 >
 
-export type GetDataActionType<T> = ActionWithPayloadType<
-    AuthActionTypes.LOGIN_DATA,
-    DataPayloadType<T>
->
+export type GetDataActionType<T, D> = ActionWithPayloadType<T, D>
